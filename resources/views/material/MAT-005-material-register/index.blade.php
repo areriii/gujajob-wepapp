@@ -35,7 +35,7 @@
                             name="org_id"
                             id="orgId"
                             placeholder="ทุกหน่วยงาน"
-                            :options="collect([['value' => '__all__', 'label' => 'ทุกหน่วยงาน']])->merge($organizations->map(fn ($org) => ['value' => $org->org_id, 'label' => $org->org_name]))"
+                            :options="collect([['value' => '__all__', 'label' => 'ทุกหน่วยงาน']])->merge($organizations->map(fn ($org) => ['value' => $org->org_id, 'label' => $org->display_label]))"
                             :selected="$orgId ?? '__all__'"
                         />
                     </div>

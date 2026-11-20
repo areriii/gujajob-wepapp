@@ -6,6 +6,7 @@ use App\Models\GlbOrganization;
 use App\Models\Material;
 use App\Models\MaterialWithdrawn;
 use App\Services\FiscalYearService;
+use App\Services\OrganizationLabelService;
 use App\Services\OrganizationVisibilityService;
 use Illuminate\Http\Request;
 use Illuminate\Pagination\LengthAwarePaginator;
@@ -37,13 +38,11 @@ class MaterialRegisterController extends Controller
         $searched = $materialId > 0 || $keyword !== '';
 
         // Organizations the signed-in user may see, for the searchable หน่วยงาน box.
-        // Filtered here rather than with whereIn: the list can pass Oracle's 1000-item IN limit.
-        $visible = array_flip($this->visibleOrgIds());
-        $organizations = GlbOrganization::query()
-            ->orderBy('org_name')
-            ->get(['org_id', 'org_name'])
-            ->filter(fn ($org) => isset($visible[(int) $org->org_id]))
-            ->values();
+        // ชื่อหน่วยงานซ้ำกันได้จริงในฐาน (เช่น "งานธุรการ" มี 89 แถว คนละหน่วยงานแม่กัน)
+        // จึงต้องผ่าน OrganizationLabelService ไม่งั้นรายการจะมีบรรทัดซ้ำจนเลือกไม่ถูก
+        $organizations = OrganizationLabelService::withLabels(
+            OrganizationLabelService::fetch($this->visibleOrgIds())
+        );
 
         $availableFiscalYears = FiscalYearService::availableYears(self::FISCAL_YEAR_CHOICES);
 

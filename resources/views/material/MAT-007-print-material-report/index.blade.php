@@ -49,7 +49,7 @@
                         name="org_id"
                         id="mainDepartment"
                         placeholder="เลือกหน่วยงาน"
-                        :options="$organizations->map(fn ($org) => ['value' => (int) $org->org_id, 'label' => $org->org_name])"
+                        :options="$organizations->map(fn ($org) => ['value' => (int) $org->org_id, 'label' => $org->display_label])"
                         :selected="old('org_id', $defaultOrgId)"
                     />
 

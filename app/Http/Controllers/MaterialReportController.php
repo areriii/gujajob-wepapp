@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Http\JsonResponse;
 use Illuminate\View\View;
+use App\Services\OrganizationLabelService;
 use App\Services\XlsxReportService;
 
 class MaterialReportController extends Controller
@@ -31,25 +32,32 @@ class MaterialReportController extends Controller
      */
     private function allowedOrganizations(): \Illuminate\Support\Collection
     {
-        $allowed = array_flip($this->allowedOrgIds());
-
-        return DB::connection('oracle')->table('GLB_ORGANIZATION')
-            ->orderBy('org_name')
-            ->get(['org_id', 'org_name'])
-            ->filter(fn ($org) => isset($allowed[(int) $org->org_id]))
-            ->values();
+        // ชื่อหน่วยงานซ้ำกันได้จริงในฐาน จึงต้องได้ display_label มาด้วย ไม่งั้น dropdown
+        // จะมีบรรทัดที่หน้าตาเหมือนกันเป๊ะหลายบรรทัด
+        return OrganizationLabelService::withLabels(
+            OrganizationLabelService::fetch($this->allowedOrgIds())
+        );
     }
 
     public function searchOrganizations(Request $request): JsonResponse
     {
-        $visible = $this->allowedOrgIds();
         $q = trim($request->string('q')->value());
-        if ($q === '' || empty($visible)) return response()->json(['data' => []]);
-        $escaped = str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], $q);
-        $rows = DB::connection('oracle')->table('GLB_ORGANIZATION')->whereIn('org_id', $visible)
-            ->whereRaw('UPPER(org_name) LIKE UPPER(?)', ["%{$escaped}%"])
-            ->orderBy('org_name')->limit(20)->get(['org_id','org_name']);
-        return response()->json(['data' => $rows->map(fn ($r) => ['id' => $r->org_id, 'name' => $r->org_name, 'label' => $r->org_name])]);
+
+        if ($q === '') {
+            return response()->json(['data' => []]);
+        }
+
+        $rows = OrganizationLabelService::withLabels(
+            OrganizationLabelService::fetch($this->allowedOrgIds(), $q, 20)
+        );
+
+        return response()->json([
+            'data' => $rows->map(fn ($r) => [
+                'id'    => $r->org_id,
+                'name'  => $r->org_name,
+                'label' => $r->display_label,
+            ])->values(),
+        ]);
     }
 
     public function index(Request $request): View|RedirectResponse

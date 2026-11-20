@@ -9,6 +9,7 @@ use App\Models\Material;
 use App\Models\MaterialInspection;
 use App\Models\MaterialProcurement;
 use App\Models\MaterialWithdrawn;
+use App\Services\OrganizationLabelService;
 use App\Services\OrganizationVisibilityService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -521,44 +522,9 @@ class SearchSuggestionsController extends Controller
             return response()->json(['data' => []]);
         }
 
-        $visible = array_flip($visibleOrgIds);
-        $needle = mb_strtoupper(trim($keyword));
-
-        $rows = DB::connection('oracle')
-            ->table('GLB_ORGANIZATION AS o')
-            ->leftJoin('GLB_ORGANIZATION AS p', 'p.org_id', '=', 'o.org_org_id')
-            ->orderBy('o.org_name')
-            ->orderBy('o.org_id')
-            ->get(['o.org_id', 'o.org_name', 'o.org_code', 'p.org_name AS parent_name'])
-            ->filter(function ($org) use ($visible, $needle) {
-                return isset($visible[(int) $org->org_id])
-                    && ($needle === '' || mb_strpos(mb_strtoupper((string) $org->org_name), $needle) !== false);
-            })
-            ->take($limit)
-            ->values();
-
-        // ชื่อ + หน่วยงานแม่ ที่ยังชนกันอยู่ ต้องมีรหัสกำกับถึงจะเลือกได้ถูกแถว
-        $seen = [];
-        foreach ($rows as $org) {
-            $key = $org->org_name . '|' . ($org->parent_name ?? '');
-            $seen[$key] = ($seen[$key] ?? 0) + 1;
-        }
-
-        $data = $rows->map(function ($org) use ($seen) {
-            $label = (string) $org->org_name;
-
-            if (! empty($org->parent_name)) {
-                $label .= ' — ' . $org->parent_name;
-            }
-
-            if (($seen[$org->org_name . '|' . ($org->parent_name ?? '')] ?? 0) > 1 && ! empty($org->org_code)) {
-                $label .= ' [' . $org->org_code . ']';
-            }
-
-            return ['value' => (string) $org->org_id, 'label' => $label];
-        });
-
-        return response()->json(['data' => $data]);
+        return response()->json([
+            'data' => OrganizationLabelService::options($visibleOrgIds, $keyword, $limit),
+        ]);
     }
 
     // ──────────────────────────────────────────────────────────

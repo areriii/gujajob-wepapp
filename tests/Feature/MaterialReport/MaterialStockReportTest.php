@@ -11,7 +11,8 @@ use Illuminate\Support\Facades\DB;
 
 // Province office 1512 with two child units.
 const MAT_TREE = [1512 => [1512, 1588, 1590], 1588 => [1588], 1590 => [1590]];
-const MAT_ORG_NAMES = [1512 => 'สำนักงานสหกรณ์จังหวัดสระบุรี', 1588 => 'งานธุรการ', 1590 => 'งานพัสดุ'];
+// 9999 อยู่นอกสายงานของผู้ใช้ มีไว้พิสูจน์ว่ารายการถูกกรองสิทธิ์จริง
+const MAT_ORG_NAMES = [1512 => 'สำนักงานสหกรณ์จังหวัดสระบุรี', 1588 => 'งานธุรการ', 1590 => 'งานพัสดุ', 9999 => 'งานธุรการ'];
 
 beforeEach(fn () => $this->withoutVite());
 
@@ -31,13 +32,16 @@ function materialOracle(): \Yajra\Oci8\Oci8Connection
         if (str_contains($sql, 'FROM MATERIAL_INVENTORY inv')) {
             return [(object) ['id' => 1, 'mat_code' => 'M-0001', 'mat_name' => 'กระดาษ A4', 'unit' => 'รีม', 'balance' => 1234, 'unit_price' => 125]];
         }
-        if (str_contains($sql, 'UPPER(org_name) LIKE')) {
-            return [(object) ['org_id' => 1588, 'org_name' => 'งานธุรการ']];
-        }
-        // รายชื่อหน่วยงานทั้งหมดสำหรับ dropdown ในหน้าเงื่อนไข (คอนโทรลเลอร์กรองสิทธิ์ใน PHP)
-        if (str_contains($sql, 'order by "ORG_NAME"')) {
+        // รายชื่อหน่วยงาน + หน่วยงานแม่ สำหรับ dropdown ในหน้าเงื่อนไข
+        // OrganizationLabelService ดึงมาทั้งหมดแล้วกรองสิทธิ์กับคำค้นใน PHP
+        if (str_contains($sql, 'GLB_ORGANIZATION') && str_contains($sql, 'left join')) {
             return array_map(
-                fn (int $id) => (object) ['org_id' => $id, 'org_name' => MAT_ORG_NAMES[$id]],
+                fn (int $id) => (object) [
+                    'org_id'      => $id,
+                    'org_name'    => MAT_ORG_NAMES[$id],
+                    'org_code'    => 'C' . $id,
+                    'parent_name' => $id === 1512 ? null : MAT_ORG_NAMES[1512],
+                ],
                 array_keys(MAT_ORG_NAMES)
             );
         }
@@ -102,12 +106,33 @@ it('suggests only the signed-in organization and its children', function () {
     signInAtOrganization(1512);
     $oracle = materialOracle();
 
-    $this->getJson('/material/MAT-007-print-material-report/organizations/search?q=งาน')
+    $response = $this->getJson('/material/MAT-007-print-material-report/organizations/search?q=งานธุรการ')
         ->assertOk()
+        // 9999 ชื่อ "งานธุรการ" เหมือนกันแต่อยู่นอกสายงาน ต้องไม่โผล่
         ->assertJsonPath('data.0.id', 1588);
 
-    $search = collect($oracle->recorded)->first(fn (array $q) => str_contains($q['sql'], 'UPPER(org_name) LIKE'));
-    expect(array_slice($search['bindings'], 0, 3))->toBe([1512, 1588, 1590]);
+    expect($response->json('data'))->toHaveCount(1);
+
+    // สิทธิ์ถูกกรองใน PHP ไม่ได้ส่งเป็น IN (…) เพราะผู้ใช้ระดับกรมมองเห็นหน่วยงานเกิน
+    // เพดาน 1000 รายการของ Oracle แล้วจะได้ ORA-01795
+    $orgQuery = collect($oracle->recorded)
+        ->first(fn (array $q) => str_contains($q['sql'], 'GLB_ORGANIZATION') && str_contains($q['sql'], 'left join'));
+    expect($orgQuery['bindings'])->toBe([]);
+});
+
+it('tells apart organizations that share a name', function () {
+    signInAtOrganization(1512);
+    materialOracle();
+
+    $page = $this->get('/material/MAT-007-print-material-report')->assertOk();
+
+    preg_match('/_saOptions\[.{0,10}mainDepartment.{0,10}\] = (\[.*?\]);/s', $page->getContent(), $matches);
+    $labels = array_column(json_decode($matches[1] ?? '[]', true), 'label', 'value');
+
+    // ชื่อหน่วยงานซ้ำกันได้จริงในฐาน จึงต้องต่อท้ายด้วยหน่วยงานแม่
+    expect($labels[1588])->toBe('งานธุรการ — สำนักงานสหกรณ์จังหวัดสระบุรี');
+    // หน่วยงานบนสุดไม่มีแม่ ก็แสดงชื่อเปล่า ๆ ตามเดิม
+    expect($labels[1512])->toBe('สำนักงานสหกรณ์จังหวัดสระบุรี');
 });
 
 it('reports a parent organization together with its children', function () {
