@@ -39,7 +39,9 @@
         maxlength="4"
         autocomplete="off"
         placeholder="{{ $currentFiscalYear ?? 'พ.ศ.' }}"
-        aria-describedby="{{ $id }}Hint"
+        @if ($oldest !== null && $newest !== null)
+            title="พิมพ์ปี พ.ศ. ได้เอง ({{ $oldest }}–{{ $newest }})"
+        @endif
     >
 
     <datalist id="{{ $listId }}">
@@ -48,9 +50,10 @@
         @endforeach
     </datalist>
 
+    {{-- ไม่แสดงข้อความบอกช่วงปีใต้ช่อง เพราะมันดันความสูงของช่องนี้ให้ไม่เท่ากับช่องอื่นในแถว
+         ช่วงปีย้ายไปอยู่ใน title ของช่อง (ชี้แล้วเห็น) และเขียนไว้ในคู่มือผู้ใช้แล้ว
+         ส่วนข้อความเตือนตอนพิมพ์ปีนอกช่วงยังต้องมี แต่วางลอยไว้ใต้ช่อง ไม่ดันแถว --}}
     @if ($notice)
         <span class="fiscal-year-notice">{{ $notice }}</span>
-    @elseif ($oldest !== null && $newest !== null)
-        <span class="fiscal-year-hint" id="{{ $id }}Hint">พิมพ์ปี พ.ศ. ได้เอง ({{ $oldest }}–{{ $newest }})</span>
     @endif
 </div>

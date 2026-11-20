@@ -27,20 +27,15 @@
     color: #9aa6b8;
 }
 
-.fiscal-year-field .fiscal-year-hint,
+/* ผู้ใช้พิมพ์ปีที่อยู่นอกช่วง ระบบเลื่อนมาปีปัจจุบันให้ จึงต้องบอกว่าทำไมเลขไม่ตรงที่พิมพ์
+   วางลอยใต้ช่องแบบ absolute เพื่อไม่ให้ไปดันความสูงของช่องปีจนเรียงไม่ตรงกับช่องอื่นในแถว */
 .fiscal-year-field .fiscal-year-notice {
-    display: block;
-    margin-top: 4px;
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
     font-size: 10px;
     font-weight: 600;
     line-height: 1.4;
-}
-
-.fiscal-year-field .fiscal-year-hint {
-    color: #7b8699;
-}
-
-/* ผู้ใช้พิมพ์ปีที่อยู่นอกช่วง ระบบเลื่อนมาปีปัจจุบันให้ จึงต้องบอกว่าทำไมเลขไม่ตรงที่พิมพ์ */
-.fiscal-year-field .fiscal-year-notice {
     color: #92400e;
 }

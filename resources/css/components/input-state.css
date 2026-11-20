@@ -1,0 +1,28 @@
+/* ==========================================================================
+   สีพื้นของช่องกรอก — กติกาเดียวทั้งระบบ
+
+   ขาว  = กรอกหรือแก้ไขได้
+   เทา  = ช่องที่แก้ไม่ได้ (disabled / readonly) เช่น ช่องที่ระบบเติมให้เอง
+
+   ก่อนหน้านี้แต่ละหน้าตั้งสีกันเอง ช่องค้นหาหลายหน้าจึงเป็นสีเทา ทั้งที่พิมพ์ได้
+   ผู้ใช้เลยแยกไม่ออกว่าช่องไหนกรอกได้ ไฟล์นี้โหลดท้ายสุดใน layout จึงทับค่าเดิม
+   ที่ความเฉพาะเจาะจงเท่ากันได้ แต่ยังไม่ไปยุ่งกับกรณีที่ตั้งใจใส่ !important ไว้
+   เช่น พื้นแดงอ่อนตอนกรอกผิด (#fff7f7) และการ์ดแบบดูอย่างเดียวของ ASS-002
+
+   ใช้ background-color ไม่ใช่ background เพื่อไม่ให้ลบลูกศรของ <select>
+   ที่หลายหน้าวาดด้วย background-image ทิ้ง
+   ========================================================================== */
+
+input:not([type='hidden']):not([type='checkbox']):not([type='radio']):not([type='submit']):not([type='button']):not([disabled]):not([readonly]),
+select:not([disabled]),
+textarea:not([disabled]):not([readonly]) {
+    background-color: #ffffff;
+}
+
+input[disabled],
+input[readonly],
+select[disabled],
+textarea[disabled],
+textarea[readonly] {
+    background-color: #edf0f3;
+}

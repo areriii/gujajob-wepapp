@@ -24,17 +24,20 @@
                 <svg class="card-title-icon"><use href="#icon-report-chart"></use></svg>
                 <span>{{ $heading }}</span>
                 @if ($hasResult && $yearKnown)
-                    {{-- Same as the print and download buttons of the report pages: a PDF and an Excel file of the whole list. --}}
+                    {{-- ใช้ข้อความกำกับเหมือนปุ่มบนหน้าพรีวิวรายงาน ของเดิมเป็นไอคอนเปล่า ๆ
+                         ผู้ใช้ต้องเดาเอาว่าปุ่มไหนทำอะไร หรือต้องชี้ค้างรอ tooltip --}}
                     <div class="forecast-export-actions">
-                        <a class="forecast-export-btn forecast-export-btn--print" href="{{ route('asset.registrations.forecast-assets.pdf', $exportQuery) }}" title="พิมพ์ (PDF)" aria-label="พิมพ์ (PDF)">
-                            <svg aria-hidden="true"><use href="#icon-printer"></use></svg>
-                        </a>
-                        <a class="forecast-export-btn forecast-export-btn--excel" href="{{ route('asset.registrations.forecast-assets.excel', $exportQuery) }}" title="ดาวน์โหลด Excel" aria-label="ดาวน์โหลด Excel">
+                        <a class="forecast-export-btn forecast-export-btn--excel" href="{{ route('asset.registrations.forecast-assets.excel', $exportQuery) }}">
                             <svg aria-hidden="true" viewBox="0 0 24 24">
                                 <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
                                 <path d="M14 2v6h6"/>
                                 <path d="m9 12 6 6M15 12l-6 6"/>
                             </svg>
+                            <span>ดาวน์โหลด Excel</span>
+                        </a>
+                        <a class="forecast-export-btn forecast-export-btn--print" href="{{ route('asset.registrations.forecast-assets.pdf', $exportQuery) }}">
+                            <svg aria-hidden="true"><use href="#icon-printer"></use></svg>
+                            <span>พิมพ์ PDF</span>
                         </a>
                     </div>
                 @endif

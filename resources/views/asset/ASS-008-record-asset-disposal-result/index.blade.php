@@ -4,6 +4,7 @@
     @vite([
         'resources/css/components/pagination.css',
         'resources/css/components/sort-icon.css',
+        'resources/css/components/table-actions.css',
         'resources/css/asset/ASS-006-request-asset-disposal/style.css',
         'resources/css/asset/ASS-008-record-asset-disposal-result/style.css',
     ])
@@ -106,10 +107,21 @@
                                 </td>
                                 <td>{{ $record->buyer ?: '-' }}</td>
                                 <td class="action-column">
-                                    {{-- ใบที่บันทึกผลไปแล้วก็ยังต้องแก้ได้ เช่น กรอกราคาผิด หรือชื่อผู้รับซื้อผิด --}}
-                                    <a class="create-btn result-save-btn" href="{{ route('asset.disposals.results.create', $record->id) }}">
-                                        {{ $record->can_record_result ? 'บันทึกผล' : 'แก้ไขผล' }}
-                                    </a>
+                                    <div class="table-action-buttons">
+                                        @if ($record->can_record_result)
+                                            <a class="create-btn result-save-btn" href="{{ route('asset.disposals.results.create', $record->id) }}">
+                                                บันทึกผล
+                                            </a>
+                                        @else
+                                            {{-- ใบที่บันทึกผลไปแล้วก็ยังต้องแก้ได้ เช่น กรอกราคาผิด หรือชื่อผู้รับซื้อผิด
+                                                 ใช้ไอคอนดินสอให้เหมือนปุ่มแก้ไขของหน้าอื่น --}}
+                                            <a class="table-action-icon table-action-edit"
+                                               aria-label="แก้ไขผลการจำหน่าย" title="แก้ไขผลการจำหน่าย" data-tooltip="แก้ไขผลการจำหน่าย"
+                                               href="{{ route('asset.disposals.results.create', $record->id) }}">
+                                                <svg aria-hidden="true"><use href="#icon-square-pen"></use></svg>
+                                            </a>
+                                        @endif
+                                    </div>
                                 </td>
                             </tr>
                         @empty

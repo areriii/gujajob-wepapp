@@ -288,11 +288,14 @@ textarea {
 }
 
 /* Inline quantity/price editing in the items table (EDIT mode) */
+/* ห้ามใส่ display:flex ให้ td เพราะเซลล์จะหลุดจากการจัดวางแบบตาราง
+   แล้วไม่ยืดเต็มความสูงแถว (วัดได้ 55px ขณะที่แถวสูง 59px) เส้นขอบกับพื้นหลัง
+   ของเซลล์จึงจบก่อนแถว กลายเป็นขีดสั้น ๆ โผล่ออกมาข้างช่องจำนวนกับราคา/หน่วย
+   ช่องที่อยู่ข้างในเป็น input ที่ซ่อนไว้อยู่แล้ว จึงไม่ต้องใช้ flex จัดเรียง */
 .mat002-qty-cell,
 .mat002-price-cell {
-    display: flex;
-    align-items: center;
-    gap: 4px;
+    vertical-align: middle;
+    white-space: nowrap;
 }
 
 /* Compact number input for inline editing */
