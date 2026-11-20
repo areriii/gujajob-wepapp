@@ -140,11 +140,13 @@ class MaterialTransferReceiveController extends Controller
         $stockHistory  = $this->buildStockHistory($matIds);
 
         $defaultPerson = $inspection?->mat_insp_person ?? old('mat_insp_person', Auth::user()->user_name ?? '');
+        // Y-m-d เพราะช่องวันที่ใช้ js-date-picker ซึ่งอ่านค่าเริ่มต้นเป็น ISO
+        // แล้วค่อยแสดงผลเป็น พ.ศ. ให้ผู้ใช้เอง
         $defaultDate   = $inspection?->mat_insp_date
             ? (is_string($inspection->mat_insp_date)
-                ? Carbon::parse($inspection->mat_insp_date)->format('d/m/Y')
-                : $inspection->mat_insp_date->format('d/m/Y'))
-            : Carbon::now()->format('d/m/Y');
+                ? Carbon::parse($inspection->mat_insp_date)->format('Y-m-d')
+                : $inspection->mat_insp_date->format('Y-m-d'))
+            : Carbon::now()->format('Y-m-d');
         $defaultRemark = $inspection?->mat_insp_remark ?? old('mat_insp_remark', '');
 
         return view('material.MAT-004-receive-material-transfer.show', [
@@ -465,12 +467,31 @@ class MaterialTransferReceiveController extends Controller
         return $prefix . str_pad((string) ($maxRunning + 1), 5, '0', STR_PAD_LEFT);
     }
 
+    /**
+     * รับวันที่จากฟอร์มแล้วคืนเป็น Y-m-d (ค.ศ.) สำหรับเขียนลงคอลัมน์ DATE
+     *
+     * ปกติ js-date-picker จะส่ง Y-m-d มาให้อยู่แล้ว แต่ยังรับรูปแบบอื่นไว้ด้วย
+     * เผื่อ JavaScript ไม่ทำงาน แล้วค่าที่ผู้ใช้พิมพ์เองถูกส่งมาตรง ๆ
+     * กรณีนั้นปีที่พิมพ์จะเป็น พ.ศ. ตามที่เห็นบนหน้าจอ ต้องลบ 543 ก่อน
+     */
     private function parseDisplayDate(string $displayDate): string
     {
-        try {
-            return Carbon::createFromFormat('d/m/Y', trim($displayDate))->format('Y-m-d');
-        } catch (Throwable) {
-            return Carbon::parse(trim($displayDate))->format('Y-m-d');
+        $value = trim($displayDate);
+
+        if (preg_match('/^(\d{4})-(\d{2})-(\d{2})$/', $value)) {
+            return Carbon::createFromFormat('Y-m-d', $value)->format('Y-m-d');
         }
+
+        if (preg_match('/^(\d{1,2})[-\/](\d{1,2})[-\/](\d{4})$/', $value, $m)) {
+            $year = (int) $m[3];
+
+            if ($year > 2400) {
+                $year -= 543;
+            }
+
+            return Carbon::create($year, (int) $m[2], (int) $m[1])->format('Y-m-d');
+        }
+
+        return Carbon::parse($value)->format('Y-m-d');
     }
 }

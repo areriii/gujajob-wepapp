@@ -68,12 +68,15 @@
                     <label class="mat004-label" for="editInspDate">
                         วันที่รับโอน <span class="mat004-req">*</span>
                     </label>
-                    <input class="mat004-input"
+                    {{-- js-date-picker ทำให้พิมพ์เองก็ได้ กดเลือกจากปฏิทินก็ได้ และแสดงเป็น พ.ศ.
+                         ค่า value ต้องเป็น Y-m-d เพราะ parseDate ของปฏิทินอ่านรูปแบบนี้ --}}
+                    <input class="mat004-input js-date-picker"
                            id="editInspDate"
                            type="text"
                            name="mat_insp_date"
-                           placeholder="dd/mm/yyyy"
-                           value="{{ old('mat_insp_date', optional($inspection?->mat_insp_date)->format('d/m/Y') ?? '') }}"
+                           placeholder="วว-ดด-ปปปป"
+                           data-picker-position="below"
+                           value="{{ old('mat_insp_date', optional($inspection?->mat_insp_date)->format('Y-m-d') ?? '') }}"
                            autocomplete="off"
                            required>
                 </div>

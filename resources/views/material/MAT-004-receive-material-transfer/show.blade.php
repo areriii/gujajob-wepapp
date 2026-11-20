@@ -65,10 +65,13 @@
                     วันที่รับโอน
                     @if (!$isConfirmed)<span class="mat004-req">*</span>@endif
                 </label>
-                <input class="mat004-input"
+                {{-- ใบที่ยืนยันแล้วเป็นช่องอ่านอย่างเดียว แสดง พ.ศ. ตรง ๆ จึงไม่ต้องมีปฏิทิน
+                     ส่วนใบที่ยังไม่รับโอน ใช้ js-date-picker ให้พิมพ์เองหรือกดเลือกก็ได้ --}}
+                <input class="mat004-input @unless ($isConfirmed) js-date-picker @endunless"
                        id="showInspDate"
                        type="text"
-                       placeholder="dd/mm/yyyy"
+                       placeholder="วว-ดด-ปปปป"
+                       data-picker-position="below"
                        value="{{ $isConfirmed ? thai_date($inspection?->mat_insp_date) : $defaultDate }}"
                        @if ($isConfirmed) readonly @endif
                        autocomplete="off">

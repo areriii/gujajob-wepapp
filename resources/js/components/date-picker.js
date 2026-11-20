@@ -16,6 +16,12 @@ import { Thai } from 'flatpickr/dist/l10n/th.js';
  *   below the input, never flip upward.
  */
 
+/** รูปแบบที่ผู้ใช้เห็นในช่องกรอก ต้องตรงกับ altFormat ที่ส่งให้ Flatpickr */
+const DISPLAY_FORMAT = 'd-m-Y';
+
+/** รูปแบบที่ส่งเข้า Laravel ต้องตรงกับ dateFormat ที่ส่งให้ Flatpickr */
+const SUBMIT_FORMAT = 'Y-m-d';
+
 /** Convert a JS Date to "DD-MM-BBBB" Buddhist Era string. */
 function formatBuddhistDate(date) {
     const dd = String(date.getDate()).padStart(2, '0');
@@ -25,12 +31,15 @@ function formatBuddhistDate(date) {
 }
 
 /**
- * Override the altInput display to show DD-MM-BBBB.
- * Called after Flatpickr sets its own altInput value.
+ * แทนที่เลขปี ค.ศ. ในข้อความที่ Flatpickr จัดรูปแบบมาแล้ว ด้วยปี พ.ศ.
+ * เทียบเฉพาะเลขปีของวันที่นั้นตรง ๆ และต้องไม่ติดกับตัวเลขอื่น
+ * จะได้ไม่เผลอไปแก้เลขวันหรือเลขเดือนที่บังเอิญเหมือนกัน
  */
-function applyBuddhistAlt(selectedDates, fp) {
-    if (selectedDates.length === 0 || !fp.altInput) return;
-    fp.altInput.value = formatBuddhistDate(selectedDates[0]);
+function toBuddhistYear(text, date) {
+    const ce = String(date.getFullYear());
+    const be = String(date.getFullYear() + 543);
+
+    return text.replace(new RegExp(`(?<!\\d)${ce}(?!\\d)`), be);
 }
 
 /**
@@ -82,10 +91,30 @@ function initDatePickers(root = document) {
         flatpickr(input, {
             locale: Thai,
             altInput: true,
-            altFormat: 'd-m-Y',       // Dash-separated; overridden by applyBuddhistAlt for display
-            dateFormat: 'Y-m-d',      // CE ISO date stored in the hidden value / submitted
+            altFormat: DISPLAY_FORMAT, // ช่องที่ผู้ใช้เห็น — formatDate ด้านล่างแปลงเป็น พ.ศ.
+            dateFormat: 'Y-m-d',       // CE ISO date stored in the hidden value / submitted
             allowInput: true,
             position: input.dataset.pickerPosition || 'auto',
+
+            // Flatpickr เรียกตัวนี้ทุกครั้งที่เขียนค่าลงช่อง ไม่ว่าจะตอนเลือกวัน ตอนเปิดปฏิทิน
+            // หรือตอนที่มันซิงก์ค่ากลับหลังผู้ใช้คลิกเข้าช่องที่พิมพ์เองได้ (allowInput)
+            // ถ้าไปแก้ค่าใน altInput ทีหลังแทน จะมีจังหวะที่ Flatpickr เขียนทับเป็น ค.ศ.
+            // แล้วไม่มี event ใดยิงตามมาให้แก้คืน ซึ่งเป็นอาการที่เจอตอนจิ้มช่องซ้ำ
+            formatDate(date, format, locale) {
+                // Y-m-d คือค่าที่ส่งเข้า Laravel แล้ว bind ลงคอลัมน์ DATE ของ Oracle
+                // ต้องเป็น ค.ศ. เท่านั้น ห้ามแปลง
+                if (format === SUBMIT_FORMAT) {
+                    return flatpickr.formatDate(date, format, locale);
+                }
+
+                if (format === DISPLAY_FORMAT) {
+                    return formatBuddhistDate(date);
+                }
+
+                // format อื่นที่เหลือเป็นข้อความให้คนอ่าน เช่น aria-label ของช่องวันในปฏิทิน
+                // แปลงเฉพาะเลขปีให้เป็น พ.ศ. จะได้ไม่ขัดกับที่เห็นบนหน้าจอ
+                return toBuddhistYear(flatpickr.formatDate(date, format, locale), date);
+            },
 
             // Accept "DD-MM-BBBB" (Buddhist Era), "DD-MM-YYYY" (Gregorian), or "YYYY-MM-DD" (DB ISO)
             parseDate(dateStr) {
@@ -109,13 +138,11 @@ function initDatePickers(root = document) {
                 return null;
             },
 
-            onReady(selectedDates, _, fp) {
-                applyBuddhistAlt(selectedDates, fp);
+            onReady(_, __, fp) {
                 patchCalendarYear(fp);
                 if (fp.altInput) fp.altInput.placeholder = 'วว-ดด-ปปปป';
             },
-            onChange(selectedDates, _, fp) {
-                applyBuddhistAlt(selectedDates, fp);
+            onChange() {
                 // Re-dispatch native events on the original (name-bound) input so
                 // page-level validation scripts listening for input/change keep working.
                 input.dispatchEvent(new Event('input', { bubbles: true }));

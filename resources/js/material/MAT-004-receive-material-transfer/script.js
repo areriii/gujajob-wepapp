@@ -1,4 +1,6 @@
 import { SearchAutocomplete } from '../../components/search-autocomplete.js';
+// ช่องวันที่รับโอนใช้ปฏิทินตัวเดียวกับหน้าอื่น พิมพ์เองหรือกดเลือกก็ได้ และแสดงเป็น พ.ศ.
+import '../../components/date-picker.js';
 
 /**
  * MAT-004 รับโอนวัสดุ — JavaScript v2
