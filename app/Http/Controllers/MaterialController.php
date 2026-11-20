@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Material;
+use App\Models\UnitOfMaterial;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -41,6 +42,7 @@ class MaterialController extends Controller
     {
         return view('material.MAT-001-manage-material-items.create', [
             'pageTitle' => 'จัดการรายการวัสดุ',
+            'units'     => UnitOfMaterial::materialNames(),
         ]);
     }
 
@@ -108,9 +110,17 @@ class MaterialController extends Controller
 
     public function edit(string $code): View
     {
+        $material = $this->findByCode($code);
+
         return view('material.MAT-001-manage-material-items.edit', [
             'pageTitle' => 'จัดการรายการวัสดุ',
-            'material' => $this->findByCode($code),
+            'material'  => $material,
+            // หน่วยนับเดิมของวัสดุต้องอยู่ในรายการเสมอ ไม่งั้นกดบันทึกแล้วจะถูกเขียนทับ
+            'units'     => UnitOfMaterial::materialNames()
+                ->merge(array_filter([$material->unit]))
+                ->unique()
+                ->sort()
+                ->values(),
         ]);
     }
 

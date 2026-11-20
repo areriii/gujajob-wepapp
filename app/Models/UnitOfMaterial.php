@@ -15,6 +15,30 @@ use Illuminate\Support\Facades\DB;
  */
 class UnitOfMaterial
 {
+    /**
+     * หน่วยนับสำหรับ "วัสดุ" — เอาจากที่ใช้จริงใน MATERIALS
+     *
+     * ของเดิมหน้า MAT-001 ฝังตัวเลือกไว้ในหน้าจอแค่ 5 แบบ (รีม กล่อง ชิ้น แพ็ค ขวด)
+     * แต่ในฐานมีวัสดุ 19 แบบ ที่เหลือ เช่น ด้าม เล่ม ม้วน อัน จึงไม่มีให้เลือก
+     * ร้ายกว่านั้นคือหน้าแก้ไขไม่มีตัวเลือกไหนตรงกับของเดิม เบราว์เซอร์เลยเลือก
+     * ตัวแรกให้แทน พอกดบันทึก หน่วยนับก็เปลี่ยนเป็น "รีม" ทับของจริงโดยไม่มีอะไรเตือน
+     *
+     * ไม่รวมหน่วยของครุภัณฑ์ (เครื่อง คัน หลัง ตู้) เพราะคนละประเภทกัน
+     * แต่คง 5 ตัวเดิมไว้เสมอ เผื่อฐานยังไม่มีวัสดุที่ใช้หน่วยนั้น
+     */
+    public static function materialNames(): Collection
+    {
+        $rows = DB::connection('oracle')->select("
+            SELECT DISTINCT UNIT AS unit_name FROM MATERIALS WHERE UNIT IS NOT NULL ORDER BY 1
+        ");
+
+        return collect($rows)->pluck('unit_name')
+            ->merge(['รีม', 'กล่อง', 'ชิ้น', 'แพ็ค', 'ขวด'])
+            ->unique()
+            ->sort()
+            ->values();
+    }
+
     /** Returns sorted distinct unit name strings from both master tables. */
     public static function allNames(): Collection
     {

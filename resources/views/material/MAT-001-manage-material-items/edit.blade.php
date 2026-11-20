@@ -39,12 +39,12 @@
                 <div class="form-grid three-column">
                     <div class="form-field">
                         <label for="materialUnit">หน่วยนับ <span class="required">*</span></label>
+                        {{-- $units มีหน่วยนับเดิมของวัสดุตัวนี้อยู่เสมอ เพราะถ้าไม่มีตัวไหนตรง
+                             เบราว์เซอร์จะเลือกตัวแรกให้ แล้วกดบันทึกทีเดียวหน่วยนับเดิมหายทันที --}}
                         <select id="materialUnit" name="UNIT" required>
-                            <option value="รีม" {{ old('UNIT', $material->unit) === 'รีม' ? 'selected' : '' }}>รีม</option>
-                            <option value="กล่อง" {{ old('UNIT', $material->unit) === 'กล่อง' ? 'selected' : '' }}>กล่อง</option>
-                            <option value="ชิ้น" {{ old('UNIT', $material->unit) === 'ชิ้น' ? 'selected' : '' }}>ชิ้น</option>
-                            <option value="แพ็ค" {{ old('UNIT', $material->unit) === 'แพ็ค' ? 'selected' : '' }}>แพ็ค</option>
-                            <option value="ขวด" {{ old('UNIT', $material->unit) === 'ขวด' ? 'selected' : '' }}>ขวด</option>
+                            @foreach ($units as $unit)
+                                <option value="{{ $unit }}" @selected(old('UNIT', $material->unit) === $unit)>{{ $unit }}</option>
+                            @endforeach
                         </select>
                     </div>
 

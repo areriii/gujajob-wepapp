@@ -46,13 +46,12 @@
                 <div class="form-grid three-column">
                     <div class="form-field">
                         <label for="materialUnit">หน่วยนับ <span class="required">*</span></label>
+                        {{-- ตัวเลือกมาจากหน่วยนับที่ใช้จริงในฐาน ไม่ได้ฝังไว้ในหน้าจอแล้ว --}}
                         <select id="materialUnit" name="UNIT" required>
                             <option value="">เลือกหน่วยนับ</option>
-                            <option value="รีม">รีม</option>
-                            <option value="กล่อง">กล่อง</option>
-                            <option value="ชิ้น">ชิ้น</option>
-                            <option value="แพ็ค">แพ็ค</option>
-                            <option value="ขวด">ขวด</option>
+                            @foreach ($units as $unit)
+                                <option value="{{ $unit }}" @selected(old('UNIT') === $unit)>{{ $unit }}</option>
+                            @endforeach
                         </select>
                     </div>
 
