@@ -89,10 +89,16 @@ function Ensure-Laravel {
 }
 
 function Get-TunnelUrl {
+    param([switch]$LogOnly)
+
     if (Test-Path $TunnelLog) {
         $m = Select-String -Path $TunnelLog -Pattern 'https://[a-z0-9-]+\.trycloudflare\.com' -AllMatches -ErrorAction SilentlyContinue
         if ($null -ne $m) { return $m.Matches[0].Value }
     }
+
+    # ตอนรอ URL ของ tunnel ที่เพิ่งเปิด ห้ามถอยไปอ่าน .env
+    # เพราะค่าที่อยู่ในนั้นคือ URL ของ tunnel รอบก่อนซึ่งตายไปแล้ว
+    if ($LogOnly) { return $null }
 
     # tunnel ที่เปิดด้วยวิธีอื่น (เช่นสั่งเองในเทอร์มินัล) จะไม่มี log ของสคริปต์นี้
     # ถ้า process ยังอยู่ ให้ถือว่า APP_URL ใน .env คือ URL ที่ใช้งานอยู่
@@ -123,7 +129,7 @@ function Ensure-Tunnel {
     # cloudflared ใช้เวลาสักพักกว่าจะพิมพ์ URL ออกมา
     for ($i = 0; $i -lt 30; $i++) {
         Start-Sleep -Milliseconds 700
-        $u = Get-TunnelUrl
+        $u = Get-TunnelUrl -LogOnly
         if ($u) { return $u }
     }
     Write-Step '  ! เปิด tunnel แล้วแต่ยังไม่เห็น URL ดูที่ cloudflared.log' 'Red'
@@ -158,14 +164,15 @@ function Invoke-Cycle {
         }
     }
 
-    $newUrl = Ensure-Tunnel
-    if ($newUrl -is [string]) {
-        Update-AppUrl -Url $newUrl
-        Set-Content -Path $UrlFile -Value $newUrl -Encoding UTF8
-    }
+    Ensure-Tunnel | Out-Null
 
+    # ตั้ง APP_URL ทุกรอบจาก URL ที่อ่านได้จริง ไม่ใช่เฉพาะรอบที่เพิ่งเปิด tunnel
+    # ถ้าทำแค่รอบที่เปิด แล้วรอบนั้นอ่าน URL ไม่ทัน .env จะค้างค่าเก่าถาวร
     $url = Get-TunnelUrl
-    if ($url) { Set-Content -Path $UrlFile -Value $url -Encoding UTF8 }
+    if ($url) {
+        Update-AppUrl -Url $url
+        Set-Content -Path $UrlFile -Value $url -Encoding UTF8
+    }
 
     $ai  = Test-Endpoint 'http://127.0.0.1:8001/health'
     $web = Test-Endpoint 'http://127.0.0.1:8000/login'
