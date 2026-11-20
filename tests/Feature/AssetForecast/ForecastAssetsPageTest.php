@@ -60,8 +60,11 @@ it('lists the assets of one replacement year', function () {
         ->assertSee('หน่วยงาน: ฝ่ายพัสดุ')
         ->assertDontSee('มูลค่าคงเหลือ = มูลค่า')
         ->assertDontSee('บวกครั้งเดียว ไม่ได้คำนวณจากมูลค่าคงเหลือ')
-        // print and Excel icons in the year row, exporting this year
-        ->assertSeeInOrder(['ครบกำหนดทดแทนปี พ.ศ. 2570', 'forecast-export-btn--print', 'forecast-export-btn--excel', 'forecast-ai-summary'], false)
+        // ปุ่มนำออกไฟล์อยู่แถวหัวการ์ด เรียง Excel ก่อน PDF ให้ตรงกับหน้าพรีวิวรายงาน
+        // และเป็นปุ่มข้อความ ไม่ใช่ไอคอนเปล่า ๆ ที่ต้องเดาว่าปุ่มไหนทำอะไร
+        ->assertSeeInOrder(['ครบกำหนดทดแทนปี พ.ศ. 2570', 'forecast-export-btn--excel', 'forecast-export-btn--print', 'forecast-ai-summary'], false)
+        ->assertSee('ดาวน์โหลด Excel')
+        ->assertSee('พิมพ์ PDF')
         ->assertSee('href="' . route('asset.registrations.forecast-assets.pdf', ['year' => 2027]) . '"', false)
         ->assertSee('href="' . route('asset.registrations.forecast-assets.excel', ['year' => 2027]) . '"', false)
         // ย้อนกลับ sits at the bottom right inside the frame
