@@ -142,7 +142,7 @@
                                     <input id="approvalDate" type="text" class="js-date-picker" name="approval_date"
                                          value="{{ $approvalDateValue }}"
                                          placeholder="วว-ดด-ปปปป" data-picker-position="below" @readonly($isLostReason)>
-                                    @error('approval_date')<span class="field-error" style="color:#dc2626;font-size:11px;">{{ $message }}</span>@enderror
+                                    @error('approval_date')<span class="field-error" style="color:#dc2626;font-size:12px;">{{ $message }}</span>@enderror
                                 </div>
                                 <div class="field-group full-width approval-note-field">
                                     <label for="rejectReasonInput">หมายเหตุ</label>

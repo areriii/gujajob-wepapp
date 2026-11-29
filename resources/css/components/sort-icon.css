@@ -23,7 +23,7 @@
     width: 13px;
     height: 13px;
     flex: 0 0 13px;
-    font-size: 0.75em;
+    font-size: 12px; /* ขนาดคงที่ ไม่ผูกกับฟอนต์แม่ จะได้เท่ากันทุกตาราง */
     line-height: 1;
     transition: opacity 0.15s;
 }

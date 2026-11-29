@@ -21,7 +21,7 @@
             padding: 5px 16px 5px 44px;
             color: #7f8da5;
             text-decoration: none;
-            font-size: 12px;
+            font-size: 14px;
             font-weight: 400;
             white-space: nowrap;
             transition: background 0.15s, color 0.15s;
@@ -107,7 +107,7 @@
             border: 1.5px solid #bfdbfe;
             border-radius: 8px;
             padding: 5px 12px;
-            font-size: 13.5px;
+            font-size: 14px;
             font-weight: 600;
             white-space: nowrap;
             line-height: 1.4;
@@ -128,7 +128,7 @@
             border-radius: 6px;
             color: rgba(214,222,236,0.85);
             font-family: inherit;
-            font-size: 12px;
+            font-size: 14px;
             font-weight: 500;
             padding: 5px 12px;
             cursor: pointer;

@@ -123,7 +123,7 @@ textarea {
     margin: 0;
     line-height: 1.3;
     color: #ffffff;
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 700;
 }
 
@@ -148,7 +148,7 @@ textarea {
     justify-content: space-between;
     cursor: pointer;
     text-align: left;
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 700;
 }
 
@@ -180,7 +180,7 @@ textarea {
     gap: 11px;
     color: var(--sidebar-text);
     text-decoration: none;
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 400;
     white-space: nowrap;
 }
@@ -248,7 +248,7 @@ textarea {
 .page-header h2 {
     margin: 0 0 16px;
     color: var(--primary);
-    font-size: 23px;
+    font-size: 22px;
     line-height: 1;
     font-weight: 800;
     letter-spacing: -0.4px;
@@ -289,7 +289,7 @@ textarea {
     height: 22px;
     padding: 0 12px;
     border-radius: 6px;
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 700;
     white-space: nowrap;
 }
@@ -330,7 +330,7 @@ textarea {
     align-items: center;
     gap: 10px;
     color: #111827;
-    font-size: 15px;
+    font-size: 16px;
     font-weight: 800;
 }
 
@@ -360,7 +360,7 @@ textarea {
 }
 
 .transfer-field-group label {
-    font-size: 12px;
+    font-size: 14px;
     color: #64748b;
     font-weight: 500;
 }
@@ -372,7 +372,7 @@ textarea {
     border: 1px solid #cbd5e1;
     border-radius: 6px;
     padding: 7px 10px;
-    font-size: 13px;
+    font-size: 14px;
     color: #1e293b;
     background: #f8fafc;
     outline: none;
@@ -398,7 +398,7 @@ textarea {
     border-radius: 4px;
     background: #ffffff;
     color: #111827;
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 600;
     cursor: pointer;
     align-self: flex-end;
@@ -417,7 +417,7 @@ textarea {
     width: 100%;
     border-collapse: separate;
     border-spacing: 0;
-    font-size: 13px;
+    font-size: 14px;
     border: 1px solid #d7e0ea;
     border-radius: 7px;
     overflow: hidden;
@@ -471,7 +471,7 @@ textarea {
     border-radius: 8px;
     background: #ffffff;
     color: #111827;
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 700;
     text-decoration: none;
     white-space: nowrap;
@@ -506,14 +506,14 @@ textarea {
 .transfer-table-footer .app-pagination-summary {
     margin: 0;
     color: var(--text-muted);
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 400;
 }
 
 /* Keep old class as alias for backward compatibility */
 .transfer-pagination-row {
     margin-top: 16px;
-    font-size: 12px;
+    font-size: 14px;
     color: #64748b;
 }
 
@@ -606,7 +606,7 @@ textarea {
 
 .mat004-card-title {
     margin: 0;
-    font-size: 15px;
+    font-size: 16px;
     font-weight: 700;
     color: #111827;
 }
@@ -618,7 +618,7 @@ textarea {
     height: 24px;
     padding: 0 12px;
     border-radius: 6px;
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 700;
     white-space: nowrap;
 }
@@ -632,7 +632,7 @@ textarea {
     border-radius: 6px;
     padding: 10px 16px;
     margin-bottom: 18px;
-    font-size: 13px;
+    font-size: 14px;
     line-height: 1.55;
 }
 
@@ -681,7 +681,7 @@ textarea {
 }
 
 .mat004-label {
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 600;
     color: #374151;
 }
@@ -697,7 +697,7 @@ textarea {
     border-radius: 4px;
     background: #ffffff;
     color: var(--mat004-text);
-    font-size: 13px;
+    font-size: 14px;
     padding: 8px 11px;
     outline: none;
     transition: border-color .15s;
@@ -770,7 +770,7 @@ textarea {
 .mat004-stock-table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 13px;
+    font-size: 14px;
 }
 
 /* Group header row */
@@ -778,7 +778,7 @@ textarea {
     background: #f1f5f9;
     color: #64748b;
     padding: 5px 12px;
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 600;
     border-bottom: 1px solid #d7e0ea;
 }
@@ -788,7 +788,7 @@ textarea {
     color: var(--mat004-green-dk);
     text-align: center;
     padding: 5px 12px;
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 600;
     border-bottom: 1px solid #a7f3d0;
 }
@@ -802,7 +802,7 @@ textarea {
     white-space: nowrap;
     background: #f1f5f9;
     border-bottom: 2px solid #d7e0ea;
-    font-size: 12.5px;
+    font-size: 14px;
 }
 
 /* Qty sub-header columns keep green tint */
@@ -819,7 +819,7 @@ textarea {
     color: var(--mat004-text);
     border-bottom: 1px solid #f1f5f9;
     vertical-align: middle;
-    font-size: 13px;
+    font-size: 14px;
 }
 
 .mat004-td-center { text-align: center; }
@@ -852,7 +852,7 @@ textarea {
     padding: 0 6px;
     border: 1.5px solid #c5ced9;
     border-radius: 4px;
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 600;
     color: var(--mat004-green);
     text-align: right;
@@ -869,7 +869,7 @@ textarea {
     text-align: center;
     padding: 28px 12px;
     color: #7f8da5;
-    font-size: 13px;
+    font-size: 14px;
 }
 
 /* ── Action buttons ─────────────────────────────────────────── */
@@ -891,7 +891,7 @@ textarea {
     height: 36px;
     padding: 0 20px;
     border-radius: 5px;
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 600;
     cursor: pointer;
     text-decoration: none;
@@ -980,7 +980,7 @@ textarea {
 }
 
 .mat004-modal-body {
-    font-size: 13px;
+    font-size: 14px;
     color: #64748b;
     margin: 0 0 22px;
     line-height: 1.6;
@@ -997,7 +997,7 @@ textarea {
     max-width: 160px;
     height: 38px;
     border-radius: 6px;
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 600;
     cursor: pointer;
     border: none;
@@ -1047,7 +1047,7 @@ textarea {
     border-radius: 8px;
     background: #eff6ff;
     color: #1e40af;
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 600;
     line-height: 1.6;
 }

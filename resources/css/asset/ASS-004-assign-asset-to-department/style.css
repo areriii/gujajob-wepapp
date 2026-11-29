@@ -100,7 +100,7 @@ svg.svg-sprite {
 .brand p {
     margin: 0;
     color: #ffffff;
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 700;
     line-height: 1.3;
 }
@@ -125,7 +125,7 @@ svg.svg-sprite {
     justify-content: space-between;
     cursor: pointer;
     text-align: left;
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 700;
 }
 
@@ -157,7 +157,7 @@ svg.svg-sprite {
     gap: 11px;
     color: var(--sidebar-text);
     text-decoration: none;
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 400;
     white-space: nowrap;
 }
@@ -241,7 +241,7 @@ svg.svg-sprite {
     align-items: center;
     gap: 10px;
     color: #111827;
-    font-size: 15px;
+    font-size: 16px;
     font-weight: 800;
     border-bottom: 1px solid #e4eaf3;
 }
@@ -275,7 +275,7 @@ svg.svg-sprite {
 
 .field-group label {
     color: #111827;
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 800;
 }
 
@@ -285,7 +285,7 @@ svg.svg-sprite {
     border-radius: 3px;
     background: #edf0f3;
     color: #334155;
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 500;
     padding: 0 8px;
     outline: none;
@@ -303,7 +303,7 @@ svg.svg-sprite {
     border-radius: 4px;
     background: #ffffff;
     color: #111827;
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 900;
     cursor: pointer;
 }
@@ -326,7 +326,7 @@ svg.svg-sprite {
     border-radius: 4px;
     background: var(--primary);
     color: #ffffff;
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 600;
     cursor: pointer;
 }
@@ -357,7 +357,7 @@ svg.svg-sprite {
     padding: 10px 8px;
     border-bottom: 1px solid var(--line);
     color: #52627a;
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 800;
     text-align: left;
 }
@@ -366,7 +366,7 @@ svg.svg-sprite {
     padding: 9px 8px;
     border-bottom: 1px solid #e6ecf3;
     color: #334155;
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 500;
     vertical-align: middle;
 }
@@ -435,7 +435,7 @@ svg.svg-sprite {
     border-radius: 8px;
     background: #ffffff;
     color: #111827;
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 800;
     display: inline-flex;
     align-items: center;
@@ -463,7 +463,7 @@ svg.svg-sprite {
 .table-footer p {
     margin: 0;
     color: #6b7280;
-    font-size: 10px;
+    font-size: 12px;
 }
 
 .pagination {
@@ -479,7 +479,7 @@ svg.svg-sprite {
     border-radius: 4px;
     background: #ffffff;
     color: #475569;
-    font-size: 10px;
+    font-size: 12px;
     cursor: pointer;
     line-height: 1;
 }
@@ -582,7 +582,7 @@ svg.svg-sprite {
 .confirm-modal p {
     margin: 26px 0 30px;
     color: #667085;
-    font-size: 13px;
+    font-size: 14px;
     line-height: 1.7;
 }
 
@@ -596,7 +596,7 @@ svg.svg-sprite {
 .modal-confirm-btn {
     height: 44px;
     border-radius: 6px;
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 800;
     cursor: pointer;
 }
@@ -620,7 +620,7 @@ svg.svg-sprite {
 /* ── Override guja-autocomplete to match ASS-003 search input standard ── */
 .assignment-card .guja-autocomplete__input {
     height: 34px;
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 600;
     border-radius: 4px;
     border-color: #c5ced9;
@@ -630,7 +630,7 @@ svg.svg-sprite {
 
 .assignment-card .guja-autocomplete__item,
 .assignment-card .guja-autocomplete__empty {
-    font-size: 12px;
+    font-size: 14px;
 }
 
 @media (max-width: 1100px) {
@@ -683,7 +683,7 @@ svg.svg-sprite {
     display: inline-block;
     padding: 2px 8px;
     border-radius: 10px;
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 700;
     white-space: nowrap;
 }

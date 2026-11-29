@@ -63,7 +63,7 @@
     margin: 0;
     padding: 0 28px 20px;
     color: var(--text-muted);
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 600;
 }
 
@@ -74,7 +74,7 @@
 .forecast-placeholder-msg {
     margin: 0;
     color: var(--primary);
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 700;
 }
 
@@ -94,7 +94,7 @@
 
 .forecast-page .guja-autocomplete__item {
     padding: 9px 14px;
-    font-size: 13px;
+    font-size: 14px;
     line-height: 1.4;
     white-space: normal;
     overflow-wrap: anywhere;
@@ -181,14 +181,14 @@
 .forecast-page .forecast-table th,
 .forecast-page .forecast-year-table th {
     padding: 12px 9px;
-    font-size: 12px;
+    font-size: 14px;
     line-height: 1.35;
     vertical-align: middle;
 }
 
 .forecast-page .forecast-table td {
     padding: 12px 9px;
-    font-size: 12px;
+    font-size: 14px;
     line-height: 1.45;
 }
 
@@ -197,11 +197,11 @@
 }
 
 .forecast-page .forecast-year-table td {
-    font-size: 13px;
+    font-size: 14px;
 }
 
 .forecast-page .year-ce {
-    font-size: 11px;
+    font-size: 12px;
 }
 
 /* Years and "แสดงทั้งหมด" open the forecast asset list (forecast-assets.blade.php).
@@ -269,7 +269,7 @@
 
 .forecast-page .forecast-section-title {
     padding: 14px 0 8px;
-    font-size: 13px;
+    font-size: 14px;
 }
 
 .forecast-page .ai-summary-row {
@@ -277,16 +277,16 @@
 }
 
 .forecast-page .ai-summary-item span {
-    font-size: 12px;
+    font-size: 14px;
 }
 
 .forecast-page .forecast-warning-box {
-    font-size: 12px;
+    font-size: 14px;
 }
 
 .forecast-page .forecast-model-badge,
 .forecast-page .forecast-basis-note {
-    font-size: 11px;
+    font-size: 12px;
 }
 
 /* Sorting happens in the browser, so the header uses <button class="sort-link"> instead of the <a> in
@@ -331,7 +331,7 @@
 .forecast-value-notes {
     margin-top: 12px;
     color: var(--text-muted);
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 600;
     line-height: 1.7;
 }
@@ -386,7 +386,7 @@ button.app-pagination-link {
 .cancel-btn {
     height: 30px;
     border-radius: 4px;
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 800;
     padding: 0 14px;
     cursor: pointer;

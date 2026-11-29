@@ -95,7 +95,7 @@ textarea {
     margin: 0;
     line-height: 1.3;
     color: #ffffff;
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 700;
     letter-spacing: -0.1px;
 }
@@ -120,7 +120,7 @@ textarea {
     justify-content: space-between;
     cursor: pointer;
     text-align: left;
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 700;
 }
 
@@ -156,7 +156,7 @@ textarea {
     gap: 11px;
     color: var(--sidebar-text);
     text-decoration: none;
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 400;
     white-space: nowrap;
     letter-spacing: -0.1px;
@@ -217,7 +217,7 @@ textarea {
 .page-header h2 {
     margin: 0 0 16px;
     color: var(--primary);
-    font-size: 23px;
+    font-size: 22px;
     line-height: 1;
     font-weight: 800;
     letter-spacing: -0.4px;
@@ -255,7 +255,7 @@ textarea {
     align-items: center;
     gap: 10px;
     color: #111827;
-    font-size: 15px;
+    font-size: 16px;
     font-weight: 700;
 }
 
@@ -286,7 +286,7 @@ textarea {
 .field-group label,
 .form-field label {
     color: #111827;
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 500;
 }
 
@@ -298,7 +298,7 @@ textarea {
     border-radius: 4px;
     background: #ffffff;
     color: #111827;
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 400;
     padding: 0 12px;
     outline: none;
@@ -310,7 +310,7 @@ textarea {
     border: 1px solid #c5ced9;
     border-radius: 4px;
     color: #111827;
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 400;
     padding: 0 12px;
     outline: none;
@@ -370,7 +370,7 @@ textarea {
     border-radius: 4px;
     background: #ffffff;
     color: #111827;
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 600;
     cursor: pointer;
 }
@@ -388,7 +388,7 @@ textarea {
     border: none;
     border-radius: 4px;
     color: #ffffff;
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 600;
     cursor: pointer;
 }
@@ -406,7 +406,7 @@ textarea {
     border-radius: 4px;
     background: var(--primary);
     color: #ffffff;
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 600;
     cursor: pointer;
     text-decoration: none;
@@ -462,7 +462,7 @@ textarea {
 .material-table th {
     padding: 13px 18px;
     color: #52627a;
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 700;
     text-align: left;
     border-bottom: 1px solid #d7e0ea;
@@ -522,7 +522,7 @@ textarea {
     border-radius: 8px;
     background: #ffffff;
     color: #111827;
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 700;
     cursor: pointer;
 }
@@ -609,7 +609,7 @@ textarea {
     background: #ffffff;
     color: #ef4444;
     text-decoration: none;
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 600;
 }
 
@@ -692,7 +692,7 @@ textarea {
 .confirm-modal p {
     margin: 28px 0 34px;
     color: #667085;
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 400;
     line-height: 1.7;
 }
@@ -707,7 +707,7 @@ textarea {
 .modal-confirm-btn {
     height: 44px;
     border-radius: 6px;
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 600;
     cursor: pointer;
 }
@@ -834,7 +834,7 @@ textarea {
 .gujajob-validation-message {
     margin-top: 4px;
     color: #ef4444;
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 700;
 }
 
@@ -846,7 +846,7 @@ textarea {
     border-radius: 6px;
     background: #fff1f2;
     color: #b91c1c;
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 800;
 }
 

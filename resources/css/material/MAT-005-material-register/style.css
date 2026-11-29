@@ -91,7 +91,7 @@ textarea {
     margin: 0;
     line-height: 1.3;
     color: #ffffff;
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 700;
 }
 
@@ -115,7 +115,7 @@ textarea {
     justify-content: space-between;
     cursor: pointer;
     text-align: left;
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 700;
 }
 
@@ -147,7 +147,7 @@ textarea {
     gap: 11px;
     color: var(--sidebar-text);
     text-decoration: none;
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 400;
     white-space: nowrap;
 }
@@ -207,7 +207,7 @@ textarea {
 .page-header h2 {
     margin: 0 0 16px;
     color: var(--primary);
-    font-size: 23px;
+    font-size: 22px;
     line-height: 1;
     font-weight: 800;
     letter-spacing: -0.4px;
@@ -249,7 +249,7 @@ textarea {
 
 .field-group label {
     color: #111827;
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 500;
 }
 
@@ -260,7 +260,7 @@ textarea {
     border-radius: 4px;
     background: #ffffff;
     color: #111827;
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 400;
     padding: 0 12px;
     outline: none;
@@ -299,7 +299,7 @@ textarea {
     border-radius: 4px;
     background: #ffffff;
     color: #111827;
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 700;
     cursor: pointer;
 }
@@ -325,7 +325,7 @@ textarea {
     align-items: center;
     gap: 10px;
     color: #111827;
-    font-size: 15px;
+    font-size: 16px;
     font-weight: 700;
 }
 
@@ -349,7 +349,7 @@ textarea {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 700;
     cursor: pointer;
 }
@@ -387,7 +387,7 @@ textarea {
 .summary-box p {
     margin: 0 0 4px;
     color: #64748b;
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 600;
     line-height: 1.2;
 }
@@ -440,7 +440,7 @@ textarea {
 .register-table th {
     padding: 14px 10px;
     color: #52627a;
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 800;
     text-align: left;
     border-bottom: 1px solid #cfd8e5;
@@ -448,14 +448,14 @@ textarea {
 }
 
 .register-table th span {
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 700;
 }
 
 .register-table td {
     padding: 13px 10px;
     color: #1f2937;
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 500;
     border-bottom: 1px solid #e1e7f0;
     vertical-align: middle;
@@ -504,7 +504,7 @@ textarea {
     display: block;
     margin-top: 3px;
     color: #64748b;
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 500;
 }
 
@@ -543,7 +543,7 @@ textarea {
 .table-footer p {
     margin: 0;
     color: var(--text-muted);
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 400;
 }
 
@@ -560,7 +560,7 @@ textarea {
     border-radius: 6px;
     background: #ffffff;
     color: #334155;
-    font-size: 13px;
+    font-size: 14px;
     cursor: pointer;
 }
 
@@ -641,7 +641,7 @@ textarea {
 .gujajob-validation-message {
     margin-top: 4px;
     color: #ef4444;
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 700;
 }
 
@@ -653,7 +653,7 @@ textarea {
     border-radius: 6px;
     background: #fff1f2;
     color: #b91c1c;
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 800;
 }
 

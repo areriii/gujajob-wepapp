@@ -62,7 +62,7 @@
 
         .login-brand p {
             color: rgba(255,255,255,0.65);
-            font-size: 13px;
+            font-size: 14px;
             margin-top: 4px;
         }
 
@@ -86,7 +86,7 @@
             border-radius: 8px;
             padding: 10px 14px;
             color: #b91c1c;
-            font-size: 13.5px;
+            font-size: 14px;
             margin-bottom: 20px;
             display: flex;
             align-items: center;
@@ -110,7 +110,7 @@
 
         .form-group label {
             display: block;
-            font-size: 13.5px;
+            font-size: 14px;
             font-weight: 500;
             color: #374151;
             margin-bottom: 6px;
@@ -121,7 +121,7 @@
             padding: 10px 14px;
             border: 1.5px solid #d1d5db;
             border-radius: 8px;
-            font-size: 14.5px;
+            font-size: 14px;
             font-family: inherit;
             color: #111827;
             transition: border-color 0.15s, box-shadow 0.15s;
@@ -144,7 +144,7 @@
             color: #fff;
             border: none;
             border-radius: 8px;
-            font-size: 15px;
+            font-size: 16px;
             font-family: inherit;
             font-weight: 600;
             cursor: pointer;

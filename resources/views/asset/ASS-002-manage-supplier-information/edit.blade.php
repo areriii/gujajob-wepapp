@@ -12,7 +12,7 @@
             <h3 class="supplier-form-heading">แก้ไขข้อมูลผู้ประกอบการ</h3>
 
             @if ($errors->has('_error'))
-                <div class="form-error-box" style="margin-bottom:12px;padding:10px 14px;background:#fee2e2;border:1px solid #f87171;border-radius:6px;font-size:13px;color:#991b1b;">
+                <div class="form-error-box" style="margin-bottom:12px;padding:10px 14px;background:#fee2e2;border:1px solid #f87171;border-radius:6px;font-size:14px;color:#991b1b;">
                     {{ $errors->first('_error') }}
                 </div>
             @endif

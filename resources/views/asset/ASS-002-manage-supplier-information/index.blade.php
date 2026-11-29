@@ -15,12 +15,12 @@
         <x-page-header :title="$pageTitle" />
 
         @if (session('supplier_success'))
-            <div class="form-success-box" style="margin-bottom:12px;padding:10px 14px;background:#d1fae5;border:1px solid #34d399;border-radius:6px;font-size:13px;color:#065f46;">
+            <div class="form-success-box" style="margin-bottom:12px;padding:10px 14px;background:#d1fae5;border:1px solid #34d399;border-radius:6px;font-size:14px;color:#065f46;">
                 {{ session('supplier_success') }}
             </div>
         @endif
         @if (session('supplier_error'))
-            <div class="form-error-box" style="margin-bottom:12px;padding:10px 14px;background:#fee2e2;border:1px solid #f87171;border-radius:6px;font-size:13px;color:#991b1b;">
+            <div class="form-error-box" style="margin-bottom:12px;padding:10px 14px;background:#fee2e2;border:1px solid #f87171;border-radius:6px;font-size:14px;color:#991b1b;">
                 {{ session('supplier_error') }}
             </div>
         @endif

@@ -33,10 +33,10 @@
                         <label for="assCode">รหัสครุภัณฑ์ประจำหน่วยงาน</label>
                         <input id="assCode" name="ass_code" type="text" maxlength="15"
                                value="{{ old('ass_code', $asset->ass_code ?? '') }}" autocomplete="off">
-                        <span class="field-hint" style="color:#6b7280;font-size:11px;">
+                        <span class="field-hint" style="color:#6b7280;font-size:12px;">
                             ครุภัณฑ์ที่ยังไม่ได้รับลงทะเบียนหน่วยงานจะยังไม่มีรหัสนี้ ระบบจะกำหนดให้ที่หน้ารับครุภัณฑ์ลงทะเบียนหน่วยงาน (ASS-005)
                         </span>
-                        @error('ass_code')<span class="field-error" style="color:#dc2626;font-size:11px;">{{ $message }}</span>@enderror
+                        @error('ass_code')<span class="field-error" style="color:#dc2626;font-size:12px;">{{ $message }}</span>@enderror
                     </div>
                 </div>
 
@@ -59,7 +59,7 @@
                 </div>
 
                 <input id="asscatId" name="asscat_id" type="hidden" value="{{ old('asscat_id', $asset->asscat_id) }}">
-                @error('asscat_id')<span class="field-error" style="color:#dc2626;font-size:11px;font-weight:700;">{{ $message }}</span>@enderror
+                @error('asscat_id')<span class="field-error" style="color:#dc2626;font-size:12px;font-weight:700;">{{ $message }}</span>@enderror
 
                 <div class="form-row four-col compact-top">
                     <div class="form-field">
@@ -99,7 +99,7 @@
                                 <option value="{{ $val }}" @selected(old('replacement_status', $asset->replacement_status ?? 'no') === $val)>{{ $label }}</option>
                             @endforeach
                         </select>
-                        @error('replacement_status')<span class="field-error" style="color:#dc2626;font-size:11px;">{{ $message }}</span>@enderror
+                        @error('replacement_status')<span class="field-error" style="color:#dc2626;font-size:12px;">{{ $message }}</span>@enderror
                     </div>
                 </div>
 
@@ -107,7 +107,7 @@
                     <div class="form-field">
                         <label for="assDesc">ลักษณะ / รายละเอียดครุภัณฑ์</label>
                         <textarea id="assDesc" name="ass_desc" rows="3" maxlength="500" placeholder="กรอกรายละเอียด">{{ old('ass_desc', $asset->ass_desc) }}</textarea>
-                        @error('ass_desc')<span class="field-error" style="color:#dc2626;font-size:11px;">{{ $message }}</span>@enderror
+                        @error('ass_desc')<span class="field-error" style="color:#dc2626;font-size:12px;">{{ $message }}</span>@enderror
                     </div>
                 </div>
 
@@ -115,17 +115,17 @@
                     <div class="form-field">
                         <label for="assModel">รุ่น / แบบ</label>
                         <input id="assModel" name="ass_model" type="text" maxlength="100" value="{{ old('ass_model', $asset->ass_model) }}" placeholder="กรอกรุ่น/แบบ">
-                        @error('ass_model')<span class="field-error" style="color:#dc2626;font-size:11px;">{{ $message }}</span>@enderror
+                        @error('ass_model')<span class="field-error" style="color:#dc2626;font-size:12px;">{{ $message }}</span>@enderror
                     </div>
                     <div class="form-field">
                         <label for="assSerail">หมายเลขเครื่อง</label>
                         <input id="assSerail" name="ass_serail" type="text" maxlength="30" value="{{ old('ass_serail', $asset->ass_serail) }}" placeholder="กรอก Serial">
-                        @error('ass_serail')<span class="field-error" style="color:#dc2626;font-size:11px;">{{ $message }}</span>@enderror
+                        @error('ass_serail')<span class="field-error" style="color:#dc2626;font-size:12px;">{{ $message }}</span>@enderror
                     </div>
                     <div class="form-field">
                         <label for="assPrice">มูลค่าครุภัณฑ์ (บาท)</label>
                         <input id="assPrice" name="ass_price" type="number" step="0.01" min="0" value="{{ old('ass_price', $asset->ass_price) }}" placeholder="0.00">
-                        @error('ass_price')<span class="field-error" style="color:#dc2626;font-size:11px;">{{ $message }}</span>@enderror
+                        @error('ass_price')<span class="field-error" style="color:#dc2626;font-size:12px;">{{ $message }}</span>@enderror
                     </div>
                 </div>
 
@@ -143,26 +143,26 @@
                             <div               class="guja-autocomplete__items"></div>
                             <input type="hidden" class="guja-autocomplete__value" id="dealerId" name="dealer_id" value="{{ old('dealer_id', $asset->dealer_id ?? '') }}">
                         </div>
-                        @error('dealer_id')<span class="field-error" style="color:#dc2626;font-size:11px;">{{ $message }}</span>@enderror
+                        @error('dealer_id')<span class="field-error" style="color:#dc2626;font-size:12px;">{{ $message }}</span>@enderror
                     </div>
                     <div class="form-field">
                         <label for="assContactNo">เลขที่สัญญา</label>
                         <input id="assContactNo" name="ass_contact_no" type="text" maxlength="20" value="{{ old('ass_contact_no', $asset->ass_contact_no) }}" placeholder="กรอกเลขที่สัญญา">
-                        @error('ass_contact_no')<span class="field-error" style="color:#dc2626;font-size:11px;">{{ $message }}</span>@enderror
+                        @error('ass_contact_no')<span class="field-error" style="color:#dc2626;font-size:12px;">{{ $message }}</span>@enderror
                     </div>
                     <div class="form-field">
                         <label for="assContactDate">วันที่ทำสัญญา</label>
                         <input id="assContactDate" name="ass_contact_date" type="text" class="js-date-picker"
                                value="{{ old('ass_contact_date', $asset->ass_contact_date?->format('Y-m-d') ?? now()->format('Y-m-d')) }}"
                                placeholder="วว-ดด-ปปปป" data-picker-position="below">
-                        @error('ass_contact_date')<span class="field-error" style="color:#dc2626;font-size:11px;">{{ $message }}</span>@enderror
+                        @error('ass_contact_date')<span class="field-error" style="color:#dc2626;font-size:12px;">{{ $message }}</span>@enderror
                     </div>
                     <div class="form-field">
                         <label for="inspectDate">วันที่ตรวจรับ</label>
                         <input id="inspectDate" name="inspect_date" type="text" class="js-date-picker"
                                value="{{ old('inspect_date', $asset->inspect_date?->format('Y-m-d') ?? now()->format('Y-m-d')) }}"
                                placeholder="วว-ดด-ปปปป" data-picker-position="below">
-                        @error('inspect_date')<span class="field-error" style="color:#dc2626;font-size:11px;">{{ $message }}</span>@enderror
+                        @error('inspect_date')<span class="field-error" style="color:#dc2626;font-size:12px;">{{ $message }}</span>@enderror
                     </div>
                 </div>
 
@@ -184,19 +184,19 @@
                                         <option value="{{ $val }}" @selected(old('ass_status', $asset->ass_status ?? '1') === (string) $val)>{{ $info['label'] }}</option>
                                     @endforeach
                                 </select>
-                                @error('ass_status')<span class="field-error" style="color:#dc2626;font-size:11px;">{{ $message }}</span>@enderror
+                                @error('ass_status')<span class="field-error" style="color:#dc2626;font-size:12px;">{{ $message }}</span>@enderror
                             </div>
                         </div>
                         <div class="form-row two-col">
                             <div class="form-field">
                                 <label for="warranty">ระยะเวลารับประกัน (วัน)</label>
                                 <input id="warranty" name="warranty" type="number" min="0" value="{{ old('warranty', $asset->warranty) }}" placeholder="0">
-                                @error('warranty')<span class="field-error" style="color:#dc2626;font-size:11px;">{{ $message }}</span>@enderror
+                                @error('warranty')<span class="field-error" style="color:#dc2626;font-size:12px;">{{ $message }}</span>@enderror
                             </div>
                             <div class="form-field">
                                 <label for="assLifetime">อายุครุภัณฑ์ (ปี)</label>
                                 <input id="assLifetime" name="ass_lifetime" type="number" min="0" value="{{ old('ass_lifetime', $asset->ass_lifetime) }}" placeholder="0">
-                                @error('ass_lifetime')<span class="field-error" style="color:#dc2626;font-size:11px;">{{ $message }}</span>@enderror
+                                @error('ass_lifetime')<span class="field-error" style="color:#dc2626;font-size:12px;">{{ $message }}</span>@enderror
                             </div>
                         </div>
                         <div class="form-row one-col">
@@ -210,7 +210,7 @@
                             <div class="form-field">
                                 <label for="remarks">หมายเหตุ</label>
                                 <textarea id="remarks" name="remarks" rows="3" maxlength="500" placeholder="หมายเหตุ">{{ old('remarks', $asset->remarks) }}</textarea>
-                                @error('remarks')<span class="field-error" style="color:#dc2626;font-size:11px;">{{ $message }}</span>@enderror
+                                @error('remarks')<span class="field-error" style="color:#dc2626;font-size:12px;">{{ $message }}</span>@enderror
                             </div>
                         </div>
                     </div>

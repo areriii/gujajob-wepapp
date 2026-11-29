@@ -13,7 +13,7 @@
 
         body {
             font-family: "Noto Sans Thai", Arial, Helvetica, sans-serif;
-            font-size: 13px;
+            font-size: 14px;
             color: #111827;
             background: #ffffff;
             margin: 0;
@@ -30,7 +30,7 @@
         /* ── Header ── */
         .report-title {
             text-align: center;
-            font-size: 17px;
+            font-size: 18px;
             font-weight: 800;
             color: #173b8f;
             margin-bottom: 4px;
@@ -38,7 +38,7 @@
 
         .report-subtitle {
             text-align: center;
-            font-size: 12px;
+            font-size: 14px;
             color: #6b7280;
             margin-bottom: 18px;
         }
@@ -55,7 +55,7 @@
             grid-template-columns: 1fr 1fr;
             gap: 6px 24px;
             margin-bottom: 18px;
-            font-size: 12px;
+            font-size: 14px;
         }
 
         .meta-row {
@@ -83,7 +83,7 @@
             background: #fffbeb;
             color: #92400e;
             border-radius: 4px;
-            font-size: 11px;
+            font-size: 12px;
             font-weight: 700;
         }
 
@@ -105,7 +105,7 @@
         }
 
         .summary-box .label {
-            font-size: 10px;
+            font-size: 12px;
             font-weight: 700;
             color: #6b7280;
             display: block;
@@ -125,7 +125,7 @@
 
         /* ── Section title ── */
         .section-title {
-            font-size: 13px;
+            font-size: 14px;
             font-weight: 800;
             color: #173b8f;
             margin: 18px 0 8px;
@@ -137,14 +137,14 @@
         table {
             width: 100%;
             border-collapse: collapse;
-            font-size: 11px;
+            font-size: 12px;
         }
 
         th {
             background: #173b8f;
             color: #ffffff;
             padding: 8px 8px;
-            font-size: 11px;
+            font-size: 12px;
             font-weight: 700;
             text-align: left;
         }
@@ -178,7 +178,7 @@
             background: #f9fafb;
             border: 1px solid #e5e7eb;
             border-radius: 4px;
-            font-size: 10px;
+            font-size: 12px;
             color: #6b7280;
             line-height: 1.6;
         }
@@ -189,7 +189,7 @@
             text-align: center;
             padding: 24px;
             color: #9ca3af;
-            font-size: 12px;
+            font-size: 14px;
         }
 
         /* ── Print ── */
@@ -222,7 +222,7 @@
                 border: none;
                 border-radius: 4px;
                 font-family: inherit;
-                font-size: 13px;
+                font-size: 14px;
                 font-weight: 700;
                 cursor: pointer;
             }
