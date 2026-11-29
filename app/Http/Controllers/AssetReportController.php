@@ -67,8 +67,14 @@ class AssetReportController extends Controller
         $rows = DB::connection('oracle')
             ->table('ASSET')
             ->join('ASSET_CATEGORY', 'ASSET.asscat_id', '=', 'ASSET_CATEGORY.id')
-            ->selectRaw("ASSET.id, ASSET.org_id, ASSET.ass_code, ASSET.asscat_id,
+            ->leftJoin('GLB_ORGANIZATION', 'GLB_ORGANIZATION.org_id', '=', 'ASSET.org_id')
+            ->selectRaw("ASSET.id, ASSET.org_id, ASSET.ass_code, ASSET.asscat_id, ASSET.ass_serail,
                 ASSET_CATEGORY.asscat_code, ASSET_CATEGORY.asscat_name,
+                GLB_ORGANIZATION.org_name,
+                CASE WHEN ASSET.inspect_date IS NOT NULL THEN
+                    TO_CHAR(ASSET.inspect_date,'DD-MM-')
+                    || TO_CHAR(ASSET.inspect_date + INTERVAL '543' YEAR(3),'YYYY')
+                END AS inspect_date_th,
                 (SELECT MAX(aa2.status) KEEP (DENSE_RANK LAST ORDER BY aa2.id)
                  FROM ASSET_ASSIGNMENT_LIST aal2
                  JOIN ASSET_ASSIGNMENT aa2 ON aa2.id = aal2.ass_assign_id
@@ -96,13 +102,68 @@ class AssetReportController extends Controller
             $assetsByCategory[$categoryId][] = [
                 'value' => (int) $row->id,
                 'label' => $code . ' — ' . $row->asscat_name,
+                'org'       => trim((string) ($row->org_name ?? '')),
+                'serial'    => trim((string) ($row->ass_serail ?? '')),
+                'inspected' => trim((string) ($row->inspect_date_th ?? '')),
             ];
         }
+
+        foreach ($assetsByCategory as &$list) {
+            $list = $this->disambiguateAssetLabels($list);
+        }
+        unset($list);
 
         return [
             'categories' => array_values($categories),
             'assetsByCategory' => $assetsByCategory,
         ];
+    }
+
+    /**
+     * ทำให้รายการรหัสครุภัณฑ์ในหมวดเดียวกันแยกออกจากกันได้
+     *
+     * ครุภัณฑ์ที่ยังไม่ถูกจัดสรรจะไม่มีรหัสของตัวเอง ระบบจึงใช้รหัสประเภทแทน
+     * ผลคือในหมวดหนึ่ง ๆ อาจมีหลายรายการที่ป้ายเหมือนกันเป๊ะ เช่นหมวดโน้ตบุ๊ก
+     * มี 17 รายการที่อ่านว่า "7440-001-0004 — เครื่องคอมพิวเตอร์ ชนิดกระเป๋าหิ้ว" ทั้งหมด
+     * ผู้ใช้จึงเลือกไม่ถูกว่าบรรทัดไหนคือเครื่องไหน
+     *
+     * เติมตัวแยกทีละขั้นเท่าที่จำเป็น เรียงจากสิ่งที่ผู้ใช้เข้าใจได้ก่อน
+     * หน่วยงาน เลขเครื่อง แล้ววันที่ตรวจรับ ส่วนเลขอ้างอิงภายในระบบเป็นทางเลือกสุดท้าย
+     * เพราะผู้ใช้ไม่รู้ความหมายของเลขนั้น
+     *
+     * @param  array<int,array{value:int,label:string,org:string,serial:string,inspected:string}>  $items
+     * @return array<int,array{value:int,label:string}>
+     */
+    private function disambiguateAssetLabels(array $items): array
+    {
+        $steps = [
+            fn (array $i) => $i['org'] !== '' ? ' · ' . $i['org'] : '',
+            fn (array $i) => $i['serial'] !== '' ? ' · เลขเครื่อง ' . $i['serial'] : '',
+            fn (array $i) => $i['inspected'] !== '' ? ' · ตรวจรับ ' . $i['inspected'] : '',
+            fn (array $i) => ' · #' . $i['value'],
+        ];
+
+        $labels = array_map(fn (array $i) => $i['label'], $items);
+
+        foreach ($steps as $suffixOf) {
+            $counts = array_count_values($labels);
+
+            if (max($counts) === 1) {
+                break;
+            }
+
+            foreach ($labels as $idx => $label) {
+                if ($counts[$label] > 1) {
+                    $labels[$idx] = $label . $suffixOf($items[$idx]);
+                }
+            }
+        }
+
+        return array_map(
+            fn (array $item, string $label) => ['value' => $item['value'], 'label' => $label],
+            $items,
+            $labels
+        );
     }
 
     /**
