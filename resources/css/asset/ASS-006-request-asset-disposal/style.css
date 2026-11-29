@@ -420,7 +420,7 @@ svg.svg-sprite {
     padding: 10px 8px;
     border-bottom: 1px solid var(--line);
     color: #52627a;
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 800;
     text-align: left;
 }
@@ -429,7 +429,7 @@ svg.svg-sprite {
     padding: 9px 8px;
     border-bottom: 1px solid #e6ecf3;
     color: var(--text-main);
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 500;
     vertical-align: middle;
 }
@@ -695,7 +695,7 @@ svg.svg-sprite {
     padding: 0 0 8px;
     border-bottom: 1px solid #d8e0eb;
     color: #1d3f91;
-    font-size: 18px;
+    font-size: 16px;
     font-weight: 800;
     letter-spacing: -0.1px;
 }
@@ -825,7 +825,7 @@ svg.svg-sprite {
     padding: 8px;
     border-bottom: 1px solid #e4ebf4;
     color: #334155;
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 600;
     text-align: left;
 }
@@ -1154,7 +1154,7 @@ svg.svg-sprite {
 .asset-result-table td {
     padding: 7px 10px;
     border-bottom: 1px solid #e4ebf4;
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 600;
     color: #334155;
     text-align: left;

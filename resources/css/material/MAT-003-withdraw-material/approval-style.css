@@ -125,6 +125,7 @@
     display: block;
     margin-top: 4px;
     color: #ef4444;
+    /* เป็นข้อความกำกับ ไม่ใช่เนื้อหา จึงอยู่ที่ 12px ตามสเกล */
     font-size: 12px;
     font-weight: 700;
     line-height: 1.3;

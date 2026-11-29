@@ -285,7 +285,7 @@ svg.svg-sprite {
     border-radius: 3px;
     background: #edf0f3;
     color: #334155;
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 500;
     padding: 0 8px;
     outline: none;
@@ -357,7 +357,7 @@ svg.svg-sprite {
     padding: 10px 8px;
     border-bottom: 1px solid var(--line);
     color: #52627a;
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 800;
     text-align: left;
 }
@@ -366,7 +366,7 @@ svg.svg-sprite {
     padding: 9px 8px;
     border-bottom: 1px solid #e6ecf3;
     color: #334155;
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 500;
     vertical-align: middle;
 }

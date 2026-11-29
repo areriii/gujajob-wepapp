@@ -330,7 +330,7 @@ svg.svg-sprite {
     border-radius: 3px;
     background: #ffffff;
     color: #1f2937;
-    font-size: 12px;
+    font-size: 14px;
     padding: 0 9px;
     outline: none;
 }
@@ -886,7 +886,7 @@ svg.svg-sprite {
 /* ── x-searchable-select sizing inside .form-field ── */
 .form-field .guja-autocomplete__input {
     height: 30px;
-    font-size: 12px;
+    font-size: 14px;
     padding-left: 9px;
     padding-right: 28px;
     border-radius: 3px;

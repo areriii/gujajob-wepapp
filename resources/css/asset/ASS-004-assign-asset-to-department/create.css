@@ -302,7 +302,7 @@ svg.svg-sprite {
     border-radius: 3px;
     background: #ffffff;
     color: #334155;
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 500;
     padding: 0 10px;
     outline: none;
@@ -316,7 +316,7 @@ svg.svg-sprite {
 .assignment-edit-page .form-grid.two-col .field-group input,
 .assignment-edit-page .form-grid.two-col .field-group select {
     height: 28px;
-    font-size: 12px;
+    font-size: 14px;
     padding: 0 8px;
 }
 
@@ -369,7 +369,7 @@ svg.svg-sprite {
     border-radius: 3px;
     background: #ffffff;
     color: #334155;
-    font-size: 12px;
+    font-size: 14px;
     padding: 0 8px;
     outline: none;
 }
@@ -415,7 +415,7 @@ svg.svg-sprite {
     padding: 8px 8px;
     border-bottom: 1px solid #d4deea;
     color: #475569;
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 800;
     text-align: left;
 }
@@ -424,7 +424,7 @@ svg.svg-sprite {
     padding: 8px 8px;
     border-bottom: 1px solid #e6ecf3;
     color: #334155;
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 500;
     vertical-align: middle;
 }
@@ -1039,7 +1039,7 @@ svg.svg-sprite {
     padding: 8px;
     border-bottom: 1px solid #d4deea;
     color: #475569;
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 800;
     text-align: left;
 }
@@ -1050,7 +1050,7 @@ svg.svg-sprite {
     padding: 7px 8px;
     border-bottom: 1px solid #e6ecf3;
     color: #334155;
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 500;
     vertical-align: middle;
 }

@@ -46,7 +46,7 @@
     border-radius: 3px;
     background: #e7edf4;
     color: #64748b;
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 500;
     padding: 0 10px;
     outline: none;
@@ -415,7 +415,7 @@
     border-radius: 3px;
     background: #ffffff;
     color: #334155;
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 500;
     padding: 0 8px;
     outline: none;
@@ -432,7 +432,7 @@
     background: #ffffff;
     color: #334155;
     font-family: inherit;
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 500;
     padding: 7px 8px;
     outline: none;
@@ -441,7 +441,7 @@
 
 .receive-form .field-group textarea::placeholder {
     font-family: inherit;
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 500;
     color: #94a3b8;
 }

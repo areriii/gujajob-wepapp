@@ -778,7 +778,7 @@ textarea {
     background: #f1f5f9;
     color: #64748b;
     padding: 5px 12px;
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 600;
     border-bottom: 1px solid #d7e0ea;
 }
@@ -788,7 +788,7 @@ textarea {
     color: var(--mat004-green-dk);
     text-align: center;
     padding: 5px 12px;
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 600;
     border-bottom: 1px solid #a7f3d0;
 }
