@@ -37,3 +37,4 @@ __pycache__/
 
 # คู่มือ/รายงานไฟล์ Word เก็บไว้นอก git (ไฟล์ละ 10-16 MB)
 /docs/manual/*.docx
+/docs/report/*.docx
