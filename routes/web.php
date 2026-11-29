@@ -543,6 +543,18 @@ if (! function_exists('gujajob_find_asset_disposal_request_record')) {
     }
 }
 
+/*
+ * ทุก route ที่ใช้ {id} รับเฉพาะตัวเลขเท่านั้น
+ *
+ * เมธอดใน controller ประกาศพารามิเตอร์เป็น int $id ทั้งหมด (43 จุด ไม่มีที่ไหนเป็น string)
+ * ถ้า URL ส่งข้อความเข้ามา Laravel จะโยน TypeError แล้วกลายเป็นหน้า 500
+ * ทั้งที่ควรเป็น "ไม่พบหน้า" เช่น พิมพ์ /asset/ASS-003-manage-asset-registration/forecast-assets
+ * ซึ่งไม่มี route รองรับ จะไปเข้า {id} แทนแล้วพัง
+ *
+ * ใส่ตรงนี้จุดเดียวคุมได้ทั้ง 34 route ที่ใช้ {id} โดยไม่ต้องไล่เติมทีละบรรทัด
+ */
+Route::pattern('id', '[0-9]+');
+
 Route::get('/login', [LoginController::class, 'showLoginForm'])->name('login');
 Route::post('/login', [LoginController::class, 'login'])->name('login.post');
 Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
