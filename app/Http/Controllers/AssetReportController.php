@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Services\OrganizationLabelService;
 use App\Services\OrganizationVisibilityService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
@@ -136,28 +137,16 @@ class AssetReportController extends Controller
      */
     private function disambiguateAssetLabels(array $items): array
     {
-        $steps = [
-            fn (array $i) => $i['org'] !== '' ? ' · ' . $i['org'] : '',
-            fn (array $i) => $i['serial'] !== '' ? ' · เลขเครื่อง ' . $i['serial'] : '',
-            fn (array $i) => $i['inspected'] !== '' ? ' · ตรวจรับ ' . $i['inspected'] : '',
-            fn (array $i) => ' · #' . $i['value'],
-        ];
-
-        $labels = array_map(fn (array $i) => $i['label'], $items);
-
-        foreach ($steps as $suffixOf) {
-            $counts = array_count_values($labels);
-
-            if (max($counts) === 1) {
-                break;
-            }
-
-            foreach ($labels as $idx => $label) {
-                if ($counts[$label] > 1) {
-                    $labels[$idx] = $label . $suffixOf($items[$idx]);
-                }
-            }
-        }
+        $labels = OrganizationLabelService::disambiguate(
+            array_map(fn (array $i) => $i['label'], $items),
+            $items,
+            [
+                fn (array $i) => $i['org'] !== '' ? ' · ' . $i['org'] : '',
+                fn (array $i) => $i['serial'] !== '' ? ' · เลขเครื่อง ' . $i['serial'] : '',
+                fn (array $i) => $i['inspected'] !== '' ? ' · ตรวจรับ ' . $i['inspected'] : '',
+                fn (array $i) => ' · #' . $i['value'],
+            ],
+        );
 
         return array_map(
             fn (array $item, string $label) => ['value' => $item['value'], 'label' => $label],

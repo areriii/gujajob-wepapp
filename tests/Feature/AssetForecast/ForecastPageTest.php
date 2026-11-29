@@ -26,8 +26,15 @@ it('opens the dedicated forecast page with its filters, actions and result area'
         if (str_contains($sql, 'group_name')) {
             return [(object) ['group_name' => 'ครุภัณฑ์กีฬา/กายภาพ'], (object) ['group_name' => 'ครุภัณฑ์อาวุธ']];
         }
-        if (str_contains($sql, "UPPER(zone_flg)='C'")) {
-            return [(object) ['org_id' => 3643, 'org_name' => 'กรมส่งเสริมสหกรณ์']];
+        // รายการหน่วยงาน ต้องมี org_code กับ parent_name มาด้วย
+        // เพราะ OrganizationLabelService ใช้สองตัวนี้แยกหน่วยงานที่ชื่อซ้ำกัน
+        if (str_contains($sql, "UPPER(o.zone_flg)='C'")) {
+            return [(object) [
+                'org_id' => 3643,
+                'org_name' => 'กรมส่งเสริมสหกรณ์',
+                'org_code' => '00000000',
+                'parent_name' => null,
+            ]];
         }
         if (str_contains($sql, 'zone_flg')) {
             return [(object) ['org_id' => 382, 'zone_flg' => 'C']];

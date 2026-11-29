@@ -86,10 +86,6 @@
             </div>
 
             <div class="export-panel">
-                <p class="export-hint">
-                    กดพรีวิวเพื่อดูรายงานบนหน้าจอก่อน จากหน้าพรีวิวจึงเลือกบันทึกเป็น PDF หรือ Excel ได้
-                </p>
-
                 <div class="export-actions">
                     <button class="preview-btn" type="submit">
                         <svg><use href="#icon-printer"></use></svg>
@@ -146,8 +142,8 @@
             </div>
 
             <div class="export-panel">
+                {{-- เหลือไว้เฉพาะปีที่มีข้อมูล เพราะกันการเลือกปีที่ไม่มีข้อมูลแล้วได้รายงานเปล่า --}}
                 <p class="export-hint">
-                    กดพรีวิวเพื่อดูรายงานบนหน้าจอก่อน จากหน้าพรีวิวจึงเลือกบันทึกเป็น PDF หรือ Excel ได้
                     <span class="export-hint-years" id="fiscalYearAvailability"></span>
                 </p>
 

@@ -100,6 +100,38 @@ class OrganizationLabelService
             ->values();
     }
 
+    /**
+     * เติมตัวแยกให้ป้ายที่ซ้ำกัน ทีละขั้นเท่าที่จำเป็น
+     *
+     * ใช้ร่วมกันได้กับทุกรายการที่ป้ายซ้ำได้ ไม่เฉพาะหน่วยงาน
+     * (รหัสครุภัณฑ์ใน ASS-009 ก็ใช้ตัวนี้) แต่ละขั้นเป็นฟังก์ชันที่รับ "ข้อมูลเสริม"
+     * ของรายการนั้นแล้วคืนข้อความต่อท้าย ถ้ายังซ้ำอยู่ค่อยขยับไปขั้นถัดไป
+     * จึงได้ป้ายที่สั้นที่สุดเท่าที่ยังแยกออกจากกันได้
+     *
+     * @param  array<int,string>            $labels  ป้ายตั้งต้น
+     * @param  array<int,mixed>             $extras  ข้อมูลเสริมของแต่ละรายการ เรียงตรงกับ $labels
+     * @param  array<int,callable>          $steps   ตัวสร้างข้อความต่อท้าย เรียงตามลำดับที่จะลองใช้
+     * @return array<int,string>
+     */
+    public static function disambiguate(array $labels, array $extras, array $steps): array
+    {
+        foreach ($steps as $suffixOf) {
+            $counts = array_count_values($labels);
+
+            if ($counts === [] || max($counts) === 1) {
+                break;
+            }
+
+            foreach ($labels as $i => $label) {
+                if ($counts[$label] > 1) {
+                    $labels[$i] = $label . $suffixOf($extras[$i]);
+                }
+            }
+        }
+
+        return $labels;
+    }
+
     private static function groupKey(object $org): string
     {
         return $org->org_name . '|' . ($org->parent_name ?? '');

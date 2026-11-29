@@ -58,11 +58,6 @@
             </div>
 
             <div class="export-panel">
-                <p class="export-hint">
-                    กดพรีวิวเพื่อดูรายงานบนหน้าจอก่อน จากหน้าพรีวิวจึงเลือกบันทึกเป็น PDF หรือ Excel ได้
-                    ถ้าต้องการดูเฉย ๆ ก็ไม่ต้องดาวน์โหลดไฟล์
-                </p>
-
                 <div class="export-actions">
                     <button class="preview-btn" type="submit" id="previewReportButton">
                         <svg><use href="#icon-printer"></use></svg>

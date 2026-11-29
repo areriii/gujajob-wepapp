@@ -7,6 +7,7 @@ use App\Models\AssetCategory;
 use App\Models\AssetImage;
 use App\Models\Dealer;
 use App\Models\GlbOrganization;
+use App\Services\OrganizationLabelService;
 use App\Services\OrganizationVisibilityService;
 use App\Services\AssetDepreciationCalculator;
 use App\Services\AssetDisplayService;
@@ -926,26 +927,38 @@ class AssetController extends Controller
 
             $zoneFlg = strtoupper(trim((string) ($org->zone_flg ?? '')));
 
+            // ดึงหน่วยงานแม่กับรหัสมาด้วย เพราะชื่อหน่วยงานซ้ำกันได้จริงในฐาน
+            // ถ้าแสดงแต่ชื่อ รายการจะมีบรรทัดที่อ่านเหมือนกันแล้วผู้ใช้เลือกไม่ถูก
+            $select = 'SELECT o.org_id, o.org_name, o.org_code, p.org_name AS parent_name
+                         FROM GLB_ORGANIZATION o
+                         LEFT JOIN GLB_ORGANIZATION p ON p.org_id = o.org_org_id';
+
             if ($zoneFlg === 'C') {
                 $rows = DB::connection('oracle')->select(
-                    "SELECT org_id, org_name FROM GLB_ORGANIZATION WHERE UPPER(zone_flg)='C' AND org_id <> ? ORDER BY org_name",
+                    "{$select} WHERE UPPER(o.zone_flg)='C' AND o.org_id <> ? ORDER BY o.org_name, o.org_id",
                     [$userOrgId]
                 );
             } elseif ($zoneFlg === 'R') {
                 $rows = DB::connection('oracle')->select(
-                    'SELECT org_id, org_name FROM GLB_ORGANIZATION WHERE org_org_id = ? ORDER BY org_name',
+                    "{$select} WHERE o.org_org_id = ? ORDER BY o.org_name, o.org_id",
                     [$userOrgId]
                 );
             } else {
                 return [];
             }
 
-            return array_map(static fn ($r) => [
-                'value'      => (int) $r->org_id,
-                'label'      => $r->org_name ?? '',
-                'searchText' => $r->org_name ?? '',
-            ], $rows);
-        } catch (Throwable) {
+            return OrganizationLabelService::withLabels(collect($rows))
+                ->map(static fn ($r) => [
+                    'value'      => (int) $r->org_id,
+                    'label'      => $r->display_label,
+                    'searchText' => $r->display_label,
+                ])
+                ->all();
+        } catch (Throwable $e) {
+            // เดิม catch เปล่า ๆ ทำให้ตอนคิวรีพัง รายการหน่วยงานหายไปทั้งก้อนแบบเงียบ ๆ
+            // หน้าจอยังเปิดได้ปกติ เลยไม่มีใครรู้ว่าเสีย ต้องทิ้ง log ไว้ให้ตามได้
+            Log::error('ASS-003 getChildOrgs failed', ['org_id' => $userOrgId, 'error' => $e->getMessage()]);
+
             return [];
         }
     }

@@ -8,6 +8,7 @@ use App\Models\Material;
 use App\Models\MaterialProcurement;
 use App\Models\MaterialProcurementList;
 use App\Services\MaterialInventoryService;
+use App\Services\OrganizationLabelService;
 use App\Services\OrganizationVisibilityService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
@@ -765,13 +766,43 @@ class MaterialReceivingController extends Controller
      */
     private function organizationOptions(): array
     {
-        return $this->organizations()->map(function ($org) {
-            return [
-                'value'      => $org->org_id,
-                'label'      => $org->org_code . ' - ' . $org->org_name,
-                'searchText' => $org->org_code . ' ' . $org->org_name,
-            ];
-        })->values()->all();
+        $orgs = $this->organizations()->values();
+
+        // ป้าย "รหัส - ชื่อ" ยังซ้ำกันได้ เพราะ org_code เองก็ซ้ำในฐาน
+        // (2157 แถว แต่รหัสไม่ซ้ำเพียง 1616) เช่น "11010100 - งานธุรการ" มีสองแถว
+        // เติมหน่วยงานแม่ต่อท้ายเฉพาะตัวที่ชนกันจริง
+        $labels = OrganizationLabelService::disambiguate(
+            $orgs->map(fn ($org) => $org->org_code . ' - ' . $org->org_name)->all(),
+            $orgs->map(fn ($org) => (int) $org->org_id)->all(),
+            [
+                fn (int $orgId) => ($name = $this->parentOrgName($orgId)) !== null ? ' — ' . $name : '',
+                fn (int $orgId) => ' (#' . $orgId . ')',
+            ],
+        );
+
+        return $orgs->map(fn ($org, $i) => [
+            'value'      => $org->org_id,
+            'label'      => $labels[$i],
+            'searchText' => $org->org_code . ' ' . $org->org_name,
+        ])->values()->all();
+    }
+
+    /** ชื่อหน่วยงานแม่ ใช้แยกหน่วยงานที่รหัสกับชื่อซ้ำกัน โหลดครั้งเดียวแล้วเก็บไว้ */
+    private function parentOrgName(int $orgId): ?string
+    {
+        static $map = null;
+
+        if ($map === null) {
+            $map = DB::connection('oracle')
+                ->table('GLB_ORGANIZATION AS o')
+                ->join('GLB_ORGANIZATION AS p', 'p.org_id', '=', 'o.org_org_id')
+                ->pluck('p.org_name', 'o.org_id')
+                ->all();
+        }
+
+        $name = $map[$orgId] ?? null;
+
+        return $name !== null && trim((string) $name) !== '' ? trim((string) $name) : null;
     }
 
     /**

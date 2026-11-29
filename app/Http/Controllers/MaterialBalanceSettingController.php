@@ -7,6 +7,7 @@ use App\Models\Material;
 use App\Services\FiscalYearService;
 use App\Services\MaterialInventoryService;
 use App\Services\MaterialStockRecommendationService;
+use App\Services\OrganizationLabelService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -38,10 +39,17 @@ class MaterialBalanceSettingController extends Controller
         $recommendation = $this->recommendations->recommend($orgId, $matIds);
 
         // Organizations that have received or hold material
-        $organizations = GlbOrganization::query()
-            ->whereRaw('(EXISTS (SELECT 1 FROM MATERIAL_PROCUREMENT mp WHERE mp.org_id = GLB_ORGANIZATION.org_id) OR EXISTS (SELECT 1 FROM MATERIAL_INVENTORY inv WHERE inv.org_id = GLB_ORGANIZATION.org_id))')
-            ->orderBy('org_name')
-            ->get(['org_id', 'org_name']);
+        // ต้องดึงหน่วยงานแม่กับรหัสมาด้วย เพราะชื่อหน่วยงานซ้ำกันได้จริงในฐาน
+        // ถ้าแสดงแต่ชื่อ รายการจะมีบรรทัดที่อ่านเหมือนกันแล้วผู้ใช้เลือกไม่ถูก
+        $organizations = OrganizationLabelService::withLabels(
+            DB::connection('oracle')
+                ->table('GLB_ORGANIZATION AS o')
+                ->leftJoin('GLB_ORGANIZATION AS p', 'p.org_id', '=', 'o.org_org_id')
+                ->whereRaw('(EXISTS (SELECT 1 FROM MATERIAL_PROCUREMENT mp WHERE mp.org_id = o.org_id) OR EXISTS (SELECT 1 FROM MATERIAL_INVENTORY inv WHERE inv.org_id = o.org_id))')
+                ->orderBy('o.org_name')
+                ->orderBy('o.org_id')
+                ->get(['o.org_id', 'o.org_name', 'o.org_code', 'p.org_name AS parent_name'])
+        );
 
         $availableFiscalYears = FiscalYearService::availableYears(self::FISCAL_YEAR_CHOICES);
 

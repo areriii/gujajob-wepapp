@@ -97,7 +97,7 @@ svg.svg-sprite {
 .brand p {
     margin: 0;
     color: #ffffff;
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 700;
     line-height: 1.3;
 }
@@ -122,7 +122,7 @@ svg.svg-sprite {
     justify-content: space-between;
     cursor: pointer;
     text-align: left;
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 700;
 }
 
@@ -154,7 +154,7 @@ svg.svg-sprite {
     gap: 11px;
     color: var(--sidebar-text);
     text-decoration: none;
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 400;
     white-space: nowrap;
 }
@@ -264,7 +264,7 @@ svg.svg-sprite {
 .section-title {
     margin: 4px 0 0;
     color: #475569;
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 800;
 }
 
@@ -317,7 +317,7 @@ svg.svg-sprite {
 
 .form-field label {
     color: #475569;
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 700;
 }
 
@@ -330,7 +330,7 @@ svg.svg-sprite {
     border-radius: 3px;
     background: #ffffff;
     color: #1f2937;
-    font-size: 11px;
+    font-size: 12px;
     padding: 0 9px;
     outline: none;
 }
@@ -360,7 +360,7 @@ svg.svg-sprite {
 .field-hint {
     margin: 2px 0 0;
     color: #9ca3af;
-    font-size: 10px;
+    font-size: 12px;
 }
 
 .form-field input:disabled,
@@ -385,7 +385,7 @@ svg.svg-sprite {
 
 .search-panel-label {
     display: block;
-    font-size: 15px;
+    font-size: 16px;
     font-weight: 800;
     color: #1f2937;
     margin-bottom: 6px;
@@ -408,7 +408,7 @@ svg.svg-sprite {
 /* search panel controls match the index-page search bar */
 .search-panel .form-field label {
     color: #111827;
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 800;
 }
 
@@ -417,7 +417,7 @@ svg.svg-sprite {
     height: 34px;
     border: 1px solid #c5ced9;
     border-radius: 4px;
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 600;
     padding: 0 11px;
     color: #111827;
@@ -427,7 +427,7 @@ svg.svg-sprite {
 
 
 .search-panel .form-field select {
-    background: #edf0f3;
+    background: #ffffff;
 }
 
 .search-panel .form-field select:focus,
@@ -443,7 +443,7 @@ svg.svg-sprite {
     border-radius: 4px;
     background: #ffffff;
     color: #111827;
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 900;
     cursor: pointer;
     white-space: nowrap;
@@ -467,7 +467,7 @@ svg.svg-sprite {
     justify-content: center;
     gap: 7px;
     color: #64748b;
-    font-size: 10px;
+    font-size: 12px;
     cursor: pointer;
     position: relative;
 }
@@ -501,7 +501,7 @@ svg.svg-sprite {
     border-radius: 4px;
     background: #ffffff;
     padding: 4px 6px;
-    font-size: 10px;
+    font-size: 12px;
     color: #64748b;
 }
 
@@ -509,14 +509,14 @@ svg.svg-sprite {
     border: 0;
     background: transparent;
     color: #ef4444;
-    font-size: 12px;
+    font-size: 14px;
     cursor: pointer;
     line-height: 1;
 }
 
 .upload-hint {
     margin: 6px 0 0;
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 400;
     color: #dc2626;
     line-height: 1.4;
@@ -540,7 +540,7 @@ svg.svg-sprite {
     height: 90px;
     flex-direction: column;
     gap: 4px;
-    font-size: 11px;
+    font-size: 12px;
     text-align: center;
     line-height: 1.4;
 }
@@ -566,7 +566,7 @@ svg.svg-sprite {
 .submit-btn {
     height: 30px;
     border-radius: 4px;
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 800;
     padding: 0 14px;
     cursor: pointer;
@@ -604,7 +604,7 @@ svg.svg-sprite {
 .gujajob-validation-message {
     margin-top: 3px;
     color: #b42318;
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 700;
 }
 
@@ -616,7 +616,7 @@ svg.svg-sprite {
     border-radius: 6px;
     background: #fef2f2;
     color: #991b1b;
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 700;
 }
 
@@ -633,7 +633,7 @@ svg.svg-sprite {
     border-radius: 4px;
     background: #ffffff;
     color: #ef4444;
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 800;
 }
 
@@ -646,7 +646,7 @@ svg.svg-sprite {
     height: 33px;
     padding: 0 14px;
     border-radius: 4px;
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 800;
     cursor: pointer;
     text-decoration: none;
@@ -706,14 +706,14 @@ svg.svg-sprite {
 .asset-registration-edit-page .edit-actions .cancel-btn {
     height: 30px;
     border: 1px solid #ef4444;
-    font-size: 11px;
+    font-size: 12px;
     padding: 0 14px;
 }
 
 .asset-registration-edit-page .edit-actions .submit-btn {
     height: 30px;
     min-width: 150px;
-    font-size: 11px;
+    font-size: 12px;
     padding: 0 16px;
 }
 
@@ -726,7 +726,7 @@ svg.svg-sprite {
     min-width: 92px;
     padding: 0 14px;
     border: 1.5px solid #ef4444;
-    font-size: 12px;
+    font-size: 14px;
 }
 
 .asset-registration-show-page .delete-action-btn,
@@ -734,7 +734,7 @@ svg.svg-sprite {
     height: 34px;
     min-width: 128px;
     padding: 0 14px;
-    font-size: 12px;
+    font-size: 14px;
 }
 
 .asset-registration-show-page .edit-action-btn {
@@ -799,7 +799,7 @@ svg.svg-sprite {
 .confirm-modal p {
     margin: 26px 0 30px;
     color: #64748b;
-    font-size: 13px;
+    font-size: 14px;
     line-height: 1.7;
 }
 
@@ -813,7 +813,7 @@ svg.svg-sprite {
 .modal-confirm-btn {
     height: 44px;
     border-radius: 6px;
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 800;
     cursor: pointer;
 }
@@ -886,7 +886,7 @@ svg.svg-sprite {
 /* ── x-searchable-select sizing inside .form-field ── */
 .form-field .guja-autocomplete__input {
     height: 30px;
-    font-size: 11px;
+    font-size: 12px;
     padding-left: 9px;
     padding-right: 28px;
     border-radius: 3px;
@@ -895,7 +895,7 @@ svg.svg-sprite {
 
 .form-field .guja-autocomplete__item,
 .form-field .guja-autocomplete__empty {
-    font-size: 11px;
+    font-size: 12px;
 }
 
 @media (max-width: 860px) {
@@ -946,7 +946,7 @@ svg.svg-sprite {
     }
 }
 
-.field-error { display: block; margin-top: 3px; font-size: 12px; color: #dc2626; }
+.field-error { display: block; margin-top: 3px; font-size: 14px; color: #dc2626; }
 
 /* Existing images grid (edit/show) */
 .existing-images-list {
@@ -980,7 +980,7 @@ svg.svg-sprite {
     color: #fff;
     border: none;
     border-radius: 50%;
-    font-size: 12px;
+    font-size: 14px;
     line-height: 1;
     cursor: pointer;
     display: flex;
