@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\GlbOrganization;
+use App\Services\FiscalYearService;
 use App\Services\OrganizationVisibilityService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
@@ -1434,30 +1435,37 @@ class AssetDisposalController extends Controller
     // ──────────────────────────────────────────────────────────────────────
 
     /**
-     * เลขที่ใบขอจำหน่ายรูปแบบ SL{BB}{NNN} เช่น SL69001 (ปี พ.ศ. 2 หลักท้าย)
+     * เลขที่ใบขอจำหน่ายรูปแบบ SL{YY}{NNNNN} เช่น SL7000001
      *
-     * ของเดิมใช้ปี 4 หลัก (SL2569001) ใบเก่ายังคงเลขเดิมไว้ ไม่แก้ย้อนหลัง
-     * แต่เลขรันต้องนับต่อจากใบเก่าของปีเดียวกันด้วย ไม่งั้นจะวนกลับไปชนเลขที่มีอยู่แล้ว
+     * YY    = ปีงบประมาณ (พ.ศ.) สองหลักท้าย — ปีงบขึ้นปีใหม่ 1 ต.ค. ไม่ใช่ 1 ม.ค.
+     * NNNNN = เลขรันห้าหลักของปีงบนั้น
+     * รูปแบบเดียวกับใบเบิกวัสดุ (MWD-YYNNNNN) เพื่อให้ทั้งระบบอ่านเลขที่เอกสารแบบเดียวกัน
+     *
+     * ใบเก่ายังคงเลขเดิมไว้ ไม่แก้ย้อนหลัง มีอยู่สองรูปแบบคือ
+     * ปี 4 หลัก (SL2569001) และปี 2 หลักเลขรัน 3 หลัก (SL69001)
+     * เลขรันจึงต้องนับต่อจากใบเก่าของปีเดียวกันด้วย ไม่งั้นจะวนกลับไปชนเลขที่มีอยู่แล้ว
      *
      * เรียกจากภายใน transaction ของ store() เท่านั้น ไม่ได้โชว์ให้ผู้ใช้เห็นล่วงหน้าแล้ว
      * เพื่อกันสองคนเปิดหน้าสร้างพร้อมกันแล้วเห็นเลขเดียวกัน
      */
     private function generateSellingCode(): string
     {
-        $thaiYear  = (int) date('Y') + 543;        // 2026 → 2569
-        $shortYear = str_pad((string) ($thaiYear % 100), 2, '0', STR_PAD_LEFT);
+        $fiscalYear = FiscalYearService::current();                  // ธ.ค. 2026 → 2570
+        $shortYear  = substr((string) $fiscalYear, -2);              // '70'
 
         $maxRunning = DB::connection('oracle')
             ->table('ASSET_SELLING')
-            ->where(function ($q) use ($thaiYear, $shortYear): void {
-                $q->where('selling_code', 'like', 'SL' . $thaiYear . '%')
+            ->where(function ($q) use ($fiscalYear, $shortYear): void {
+                $q->where('selling_code', 'like', 'SL' . $fiscalYear . '%')
                     ->orWhere('selling_code', 'like', 'SL' . $shortYear . '%');
             })
             ->get(['selling_code'])
-            ->reduce(function (int $carry, object $r) use ($thaiYear, $shortYear): int {
-                $code = (string) $r->selling_code;
+            ->reduce(function (int $carry, object $r) use ($fiscalYear, $shortYear): int {
+                $code = trim((string) $r->selling_code);
 
-                if (preg_match('/^SL' . $thaiYear . '(\d{3})$/', $code, $m) === 1
+                // รูปแบบใหม่ก่อน ไม่งั้น SL7000001 จะไปเข้าเงื่อนไขปี 4 หลักไม่ได้เลย
+                if (preg_match('/^SL' . $shortYear . '(\d{5})$/', $code, $m) === 1
+                    || preg_match('/^SL' . $fiscalYear . '(\d{3})$/', $code, $m) === 1
                     || preg_match('/^SL' . $shortYear . '(\d{3})$/', $code, $m) === 1) {
                     return max($carry, (int) $m[1]);
                 }
@@ -1465,6 +1473,6 @@ class AssetDisposalController extends Controller
                 return $carry;
             }, 0);
 
-        return 'SL' . $shortYear . str_pad((string) ($maxRunning + 1), 3, '0', STR_PAD_LEFT);
+        return 'SL' . $shortYear . str_pad((string) ($maxRunning + 1), 5, '0', STR_PAD_LEFT);
     }
 }
