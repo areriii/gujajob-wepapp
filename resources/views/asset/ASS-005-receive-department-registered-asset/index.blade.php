@@ -77,7 +77,10 @@
                             <tr>
                                 <td>
                                     <a class="code-link" href="{{ route('asset.department-receiving.show', $asset->id) }}">
-                                        {{ app(\App\Services\AssetDisplayService::class)->displayCode($asset) }}
+                                        @php
+                                            $codeParts = app(\App\Services\AssetDisplayService::class)->displayCodeParts($asset);
+                                        @endphp
+                                        {{ $codeParts['main'] }}@if ($codeParts['sub'] !== '')<span class="asset-code-sub">{{ $codeParts['sub'] }}</span>@endif
                                     </a>
                                 </td>
                                 <td>{{ $asset->asscat_name ?? '-' }}</td>

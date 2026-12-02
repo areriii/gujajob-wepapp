@@ -112,7 +112,10 @@
                                 <td>
                                     <a class="ass-code-link" href="{{ route('asset.registrations.show', $asset->id) }}">
                                         <span class="asset-code">
-                                            {{ app(\App\Services\AssetDisplayService::class)->displayCode($asset) }}
+                                            @php
+                                                $codeParts = app(\App\Services\AssetDisplayService::class)->displayCodeParts($asset);
+                                            @endphp
+                                            {{ $codeParts['main'] }}@if ($codeParts['sub'] !== '')<span class="asset-code-sub">{{ $codeParts['sub'] }}</span>@endif
                                         </span>
                                     </a>
                                 </td>

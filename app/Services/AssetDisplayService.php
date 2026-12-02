@@ -10,18 +10,33 @@ class AssetDisplayService
 {
     public function displayCode(object $asset): string
     {
+        return trim(implode(' ', array_filter($this->displayCodeParts($asset))));
+    }
+
+    /**
+     * รหัสที่แสดง แยกเป็นสองท่อน เพื่อให้ตารางขึ้นบรรทัดใหม่ได้
+     *
+     * ต่อกันเป็นท่อนเดียวแล้วยาวเกินช่องในตาราง เช่น "4120-004-0002 DEMO-ASSET-013"
+     * หน้าที่เป็นตารางจึงแสดง main บรรทัดหนึ่ง sub อีกบรรทัดหนึ่ง
+     * ส่วนรายงานที่พิมพ์ออกกระดาษยังใช้ displayCode() ซึ่งต่อเป็นบรรทัดเดียวเหมือนเดิม
+     *
+     * @return array{main: string, sub: string}
+     */
+    public function displayCodeParts(object $asset): array
+    {
         $categoryCode = trim((string) ($asset->asscat_code ?? ''));
         $assetCode = trim((string) ($asset->ass_code ?? ''));
 
-        if ((string) ($asset->aa_status ?? '') !== '2') {
-            return $categoryCode !== '' ? $categoryCode : '-';
+        // ยังไม่รับเข้าทะเบียนหน่วยงาน ยังไม่มีรหัสครุภัณฑ์ของตัวเอง
+        if ((string) ($asset->aa_status ?? '') !== '2' || $assetCode === '') {
+            return ['main' => $categoryCode !== '' ? $categoryCode : '-', 'sub' => ''];
         }
 
-        if ($assetCode === '') {
-            return $categoryCode !== '' ? $categoryCode : '-';
+        if ($categoryCode === '') {
+            return ['main' => $assetCode, 'sub' => ''];
         }
 
-        return $categoryCode !== '' ? $categoryCode . ' ' . $assetCode : $assetCode;
+        return ['main' => $categoryCode, 'sub' => $assetCode];
     }
 
     /** @return array{label: string, class: string} */

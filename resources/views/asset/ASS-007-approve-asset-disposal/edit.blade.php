@@ -60,7 +60,10 @@
                                         <tr>
                                             <td class="center">{{ $i + 1 }}</td>
                                             <td class="code-cell">
-                                                {{ app(\App\Services\AssetDisplayService::class)->displayCode($item) }}
+                                                @php
+                                                    $codeParts = app(\App\Services\AssetDisplayService::class)->displayCodeParts($item);
+                                                @endphp
+                                                {{ $codeParts['main'] }}@if ($codeParts['sub'] !== '')<span class="asset-code-sub">{{ $codeParts['sub'] }}</span>@endif
                                             </td>
                                             <td>{{ $item->asscat_name ?? '-' }}</td>
                                             <td class="center">{{ $item->ass_price !== null ? number_format((float) $item->ass_price, 2) : '-' }}</td>
