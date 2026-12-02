@@ -345,10 +345,11 @@
 
             <tfoot>
                 <tr>
+                    {{-- นับเป็น "รายการ" คือจำนวนแถววัสดุ ไม่ใช่ผลรวมจำนวนที่รับเข้าของทุกแถว --}}
                     <td colspan="7" class="total-summary-cell">
-                        รวมจำนวนรับเข้าทั้งสิ้น
+                        รวมทั้งสิ้น
                         <span class="total-value" id="totalQty">0</span>
-                        จำนวน
+                        รายการ
                     </td>
                 </tr>
             </tfoot>

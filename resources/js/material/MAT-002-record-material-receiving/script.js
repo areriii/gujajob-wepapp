@@ -419,8 +419,9 @@ function initializeReceivingItemEditor() {
     }
 
     function updateTotalQty() {
-        const totalQty = collectRows().reduce((sum, row) => sum + Number(row.dataset.qty || 0), 0);
-        totalQtyElement.textContent = totalQty;
+        // นับจำนวนรายการวัสดุ ไม่ใช่ผลรวมจำนวนที่รับเข้า
+        // ของเดิมบวก qty ทุกแถวแล้วไปแสดงใต้คำว่า "รายการ" ซึ่งคนละความหมายกัน
+        totalQtyElement.textContent = collectRows().length;
     }
 
     function buildRow(item) {

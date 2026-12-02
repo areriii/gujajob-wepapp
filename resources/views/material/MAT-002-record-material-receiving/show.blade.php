@@ -8,7 +8,8 @@
 
 @section('content')
     @php
-        $totalQuantity = $record->details->sum('mat_amt');
+        // นับเป็น "รายการ" คือจำนวนแถววัสดุ ไม่ใช่ผลรวมจำนวนที่รับเข้าของทุกแถว
+        $totalItems = $record->details->count();
     @endphp
 
     <div class="page-container receiving-create-page">
@@ -131,9 +132,9 @@
                     <tfoot>
                         <tr>
                             <td colspan="3"></td>
-                            <td class="total-label">รวมจำนวนรับเข้าทั้งสิ้น</td>
-                            <td class="total-value">{{ $totalQuantity }}</td>
-                            <td class="total-unit">จำนวน</td>
+                            <td class="total-label">รวมทั้งสิ้น</td>
+                            <td class="total-value">{{ $totalItems }}</td>
+                            <td class="total-unit">รายการ</td>
                         </tr>
                     </tfoot>
                 </table>
