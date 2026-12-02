@@ -15,6 +15,14 @@
             <div class="report-inline-validation-error">{{ $message }}</div>
         @enderror
 
+        {{-- รายงานสองแบบใช้หน้าเดียวกัน แท็บที่เปิดอยู่ถูกสลับด้วย JS ฝั่งหน้าเว็บ
+             เวลาเซิร์ฟเวอร์ตีเงื่อนไขกลับมา หน้าจะโหลดใหม่และกลับไปเปิดแท็บแรกเสมอ
+             ผู้ใช้จึงเห็นข้อความ error ของรายงานแบบที่ 2 ขณะที่ฟอร์มที่เปิดอยู่เป็นแบบที่ 1
+             ฟอร์มละตัวจึงส่ง report_type มาด้วย เพื่อเปิดแท็บเดิมกลับให้ถูก --}}
+        @php
+            $activeReportType = old('report_type') === 'ledger' ? 'ledger' : 'register';
+        @endphp
+
         <section class="report-card report-type-section">
             <div class="section-title">
                 <svg class="section-icon"><use href="#icon-panel"></use></svg>
@@ -22,7 +30,7 @@
             </div>
 
             <div class="report-type-grid">
-                <button class="report-type-item active" type="button" data-report-type="register">
+                <button class="report-type-item{{ $activeReportType === 'register' ? ' active' : '' }}" type="button" data-report-type="register">
                     <span class="report-icon-box">
                         <svg><use href="#icon-report-file"></use></svg>
                     </span>
@@ -33,7 +41,7 @@
                     </span>
                 </button>
 
-                <button class="report-type-item" type="button" data-report-type="ledger">
+                <button class="report-type-item{{ $activeReportType === 'ledger' ? ' active' : '' }}" type="button" data-report-type="ledger">
                     <span class="report-icon-box">
                         <svg><use href="#icon-report-chart"></use></svg>
                     </span>
@@ -47,7 +55,8 @@
         </section>
 
         {{-- ===== รายงานทะเบียนคุมทรัพย์สิน ===== --}}
-        <form class="report-card condition-section" id="registerConditions" method="GET" action="{{ route('asset.reports.register') }}">
+        <form class="report-card condition-section" id="registerConditions" method="GET" action="{{ route('asset.reports.register') }}"@if ($activeReportType !== 'register') style="display:none" @endif>
+            <input type="hidden" name="report_type" value="register">
             <div class="section-title">
                 <svg class="section-icon"><use href="#icon-filter-report"></use></svg>
                 <span>ส่วนที่ 2: กำหนดเงื่อนไขการออกรายงาน</span>
@@ -59,7 +68,7 @@
 
             <div class="condition-grid">
                 <div class="field-group">
-                    <label for="categoryId">ประเภทครุภัณฑ์ <span class="required">*</span></label>
+                    <label for="categoryId">ประเภทครุภัณฑ์</label>
                     {{-- มีเฉพาะประเภทที่มีครุภัณฑ์อยู่จริง เลือกแล้วจะไม่เจอรายงานว่าง --}}
                     <x-searchable-select
                         name="category_id"
@@ -72,7 +81,7 @@
                 </div>
 
                 <div class="field-group">
-                    <label for="assetId">รหัสครุภัณฑ์ <span class="required">*</span></label>
+                    <label for="assetId">รหัสครุภัณฑ์</label>
                     {{-- รายการจะถูกเติมโดย script.js ตามประเภทที่เลือก --}}
                     <x-searchable-select
                         name="asset_id"
@@ -96,7 +105,8 @@
         </form>
 
         {{-- ===== รายงานทะเบียนครุภัณฑ์ ===== --}}
-        <form class="report-card condition-section" id="ledgerConditions" method="GET" action="{{ route('asset.reports.ledger') }}" style="display:none">
+        <form class="report-card condition-section" id="ledgerConditions" method="GET" action="{{ route('asset.reports.ledger') }}"@if ($activeReportType !== 'ledger') style="display:none" @endif>
+            <input type="hidden" name="report_type" value="ledger">
             <div class="section-title">
                 <svg class="section-icon"><use href="#icon-filter-report"></use></svg>
                 <span>ส่วนที่ 2: กำหนดเงื่อนไขการออกรายงาน</span>
@@ -108,7 +118,7 @@
 
             <div class="condition-grid">
                 <div class="field-group">
-                    <label for="orgId">หน่วยงาน <span class="required">*</span></label>
+                    <label for="orgId">หน่วยงาน</label>
                     {{-- ค่าเริ่มต้นเป็นหน่วยงานของผู้ใช้ที่ล็อกอิน และมีเฉพาะหน่วยงานที่มีครุภัณฑ์อยู่จริง --}}
                     <x-searchable-select
                         name="org_id"
@@ -121,7 +131,7 @@
                 </div>
 
                 <div class="field-group">
-                    <label for="subOrgId">หน่วยงานย่อย <span class="required">*</span></label>
+                    <label for="subOrgId">หน่วยงานย่อย</label>
                     <x-searchable-select
                         name="sub_org_id"
                         id="subOrgId"
@@ -140,6 +150,11 @@
                     :currentYear="$currentFiscalYear"
                 />
             </div>
+
+            {{-- ช่องปีงบประมาณไม่มีข้อความใต้ช่อง (ดูเหตุผลใน x-fiscal-year-input)
+                 เดิมพอปีว่าง ฟอร์มจะถูกบล็อกเงียบ ๆ กดพรีวิวแล้วไม่มีอะไรเกิดขึ้น
+                 ไม่มีคำอธิบายเลย จึงมาแจ้งที่แถบนี้แทน --}}
+            <div class="report-inline-validation-error" id="ledgerFormError" hidden></div>
 
             <div class="export-panel">
                 {{-- เหลือไว้เฉพาะปีที่มีข้อมูล เพราะกันการเลือกปีที่ไม่มีข้อมูลแล้วได้รายงานเปล่า --}}
@@ -162,6 +177,7 @@
             assetsByCategory: @json($assetsByCategory),
             subOrgsByParent: @json($subOrgsByParent),
             fiscalYearsByOrg: @json($fiscalYearsByOrg),
+            fiscalYearBounds: { oldest: {{ $oldestFiscalYear }}, newest: {{ $newestFiscalYear }} },
         };
     </script>
 @endsection

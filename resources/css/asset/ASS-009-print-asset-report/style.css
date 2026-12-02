@@ -412,3 +412,24 @@
     font-size: 14px;
     font-weight: 700;
 }
+
+/* ===== แถบปุ่มพรีวิว: เอากรอบออก และให้ปุ่มชิดขวาเหมือนหน้า MAT-007 =====
+   ตัวเลือกรูปแบบไฟล์ (PDF/Excel) ถูกถอดออกไปอยู่หน้าพรีวิวแล้ว
+   กรอบกับพื้นหลังของแถบจึงเหลือเป็นกล่องเปล่าครอบปุ่มอยู่อันเดียว */
+
+.export-panel {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+.export-panel .export-hint {
+    margin-right: auto;          /* ข้อความอธิบายอยู่ซ้าย ปุ่มอยู่ขวา */
+}

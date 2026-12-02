@@ -712,9 +712,9 @@ select {
         flex-wrap: wrap !important;
     }
 
-    .export-actions {
-        margin-left: 0 !important;
-    }
+    /* เคยมี .export-actions { margin-left: 0 } ตรงนี้ด้วย แต่เป็นกฎตายที่บล็อก
+       @media (max-width: 1100px) ข้างล่างทับไปแล้ว และดันปุ่มไปชิดซ้ายซึ่งผิด
+       จึงเอาออก ไม่งั้นอ่านโค้ดแล้วเข้าใจผิดว่าเบรกพอยต์อยู่ที่ 900px */
 }
 
 /* ===== Fix MAT-007 export format: move PDF/Excel to next line ===== */
@@ -776,9 +776,12 @@ select {
         align-items: start !important;
     }
 
+    /* พอจอแคบลงแล้วแผงนี้ซ้อนเป็นแถวเดียว ปุ่มเคยถูกดันไปชิดซ้ายขอบการ์ด
+       ซึ่งไม่เหมือนหน้าอื่นในระบบที่ปุ่มอยู่มุมขวาล่างเสมอ จึงคงชิดขวาไว้
+       ส่วน flex-wrap ยังต้องมี กันปุ่มล้นการ์ดตอนจอแคบมาก */
     .export-actions {
-        justify-content: flex-start !important;
-        margin-left: 0 !important;
+        justify-content: flex-end !important;
+        margin-left: auto !important;
         flex-wrap: wrap !important;
     }
 }
@@ -839,4 +842,26 @@ select {
     font-size: 14px;
     font-weight: 700;
     line-height: 1.5;
+}
+
+/* ===== แถบปุ่มพรีวิว: เอากรอบออก และให้ปุ่มชิดขวาเหมือนหน้า ASS-009 =====
+   ตัวเลือกรูปแบบไฟล์ (PDF/Excel) ถูกถอดออกไปอยู่หน้าพรีวิวแล้ว
+   กรอบกับพื้นหลังของแถบจึงเหลือเป็นกล่องเปล่าครอบปุ่มอยู่อันเดียว */
+
+.export-panel {
+    display: flex !important;
+    grid-template-columns: none !important;
+    justify-content: flex-end !important;
+    align-items: center !important;
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    gap: 18px !important;
+    flex-wrap: wrap;
+}
+
+.export-panel .export-hint {
+    margin-right: auto;          /* ข้อความอธิบายอยู่ซ้าย ปุ่มอยู่ขวา */
 }

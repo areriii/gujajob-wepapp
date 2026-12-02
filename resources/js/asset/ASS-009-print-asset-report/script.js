@@ -17,6 +17,15 @@ function setError(id, message) {
     if (target) target.textContent = message;
 }
 
+/** แถบ error รวมของฟอร์ม ใช้กับช่องที่ไม่มีที่ว่างให้ข้อความใต้ช่อง */
+function setFormAlert(id, message) {
+    const target = document.getElementById(id);
+    if (! target) return;
+
+    target.textContent = message;
+    target.hidden = message === '';
+}
+
 /** สลับระหว่างรายงานสองแบบ พร้อมล้างค่าของฟอร์มที่ซ่อนไป */
 function initReportTypeSelection() {
     const registerBtn = document.querySelector('[data-report-type="register"]');
@@ -117,8 +126,30 @@ function initDependentOrgFields() {
     syncSubOrgs();
 }
 
-/** ช่องว่างต้องเตือนที่ช่อง ไม่ใช่ปล่อยให้เซิร์ฟเวอร์ตีกลับมาเป็นแถบแดง */
+/**
+ * ช่องว่างต้องเตือนที่ช่อง ไม่ใช่ปล่อยให้เซิร์ฟเวอร์ตีกลับมาเป็นแถบแดง
+ *
+ * ช่องปีงบประมาณไม่มีข้อความใต้ช่อง (ดูเหตุผลใน x-fiscal-year-input) เดิมจึงถูก
+ * บล็อกเงียบ ๆ — กดพรีวิวแล้วหน้าไม่ขยับและไม่มีคำอธิบายว่าติดอะไร ตอนนี้ช่องขึ้น
+ * กรอบแดงและข้อความไปอยู่ที่แถบรวมใต้ฟอร์ม พร้อมตรวจช่วงปีให้ด้วยเลยในจังหวะเดียวกัน
+ */
 function initFormValidation() {
+    const bounds = options.fiscalYearBounds ?? null;
+
+    /** คืนข้อความ error ของช่องปีงบประมาณ หรือ '' ถ้าใช้ได้ */
+    const fiscalYearProblem = (raw) => {
+        const value = String(raw || '').trim();
+        if (value === '') return 'กรุณากรอกปีงบประมาณ';
+        if (! /^\d{1,4}$/.test(value)) return `ปีงบประมาณ "${value}" ใช้ไม่ได้ กรุณากรอกเป็นตัวเลขปี พ.ศ. 4 หลัก`;
+
+        // ปี ค.ศ. ที่พิมพ์มาโดยเข้าใจผิดถูกแปลงให้ เหมือนที่เซิร์ฟเวอร์ทำ
+        const year = Number(value) > 0 && Number(value) < 2400 ? Number(value) + 543 : Number(value);
+        if (bounds && (year < bounds.oldest || year > bounds.newest)) {
+            return `ปีงบประมาณ "${value}" ใช้ไม่ได้ กรุณากรอกเป็นปี พ.ศ. ระหว่าง ${bounds.oldest} ถึง ${bounds.newest}`;
+        }
+        return '';
+    };
+
     const rules = {
         registerConditions: [
             { field: 'categoryId', error: 'categoryError', message: 'กรุณาเลือกประเภทครุภัณฑ์' },
@@ -127,7 +158,7 @@ function initFormValidation() {
         ledgerConditions: [
             { field: 'orgId', error: 'orgError', message: 'กรุณาเลือกหน่วยงาน' },
             { field: 'subOrgId', error: 'subOrgError', message: 'กรุณาเลือกหน่วยงานย่อย' },
-            { field: 'fiscalYear', error: null, message: 'กรุณากรอกปีงบประมาณ' },
+            { field: 'fiscalYear', alert: 'ledgerFormError', markField: true, check: fiscalYearProblem },
         ],
     };
 
@@ -137,12 +168,18 @@ function initFormValidation() {
         form?.addEventListener('submit', (event) => {
             let firstInvalid = null;
 
-            fields.forEach(({ field, error, message }) => {
+            fields.forEach(({ field, error, alert, markField, message, check }) => {
                 const element = document.getElementById(field);
-                const isEmpty = String(element?.value || '').trim() === '';
+                const value = String(element?.value || '').trim();
+                const problem = check ? check(value) : (value === '' ? message : '');
 
-                if (error) setError(error, isEmpty ? message : '');
-                if (isEmpty && ! firstInvalid) firstInvalid = element;
+                if (error) setError(error, problem);
+                if (alert) setFormAlert(alert, problem);
+                // ช่องที่ซ่อนอยู่หลัง searchable-select ใส่คลาสไปก็ไม่เห็นอะไร
+                // จึงทำกรอบแดงเฉพาะช่องที่เป็น input จริงบนหน้าจอ
+                if (markField) element?.classList.toggle('gujajob-is-invalid', problem !== '');
+
+                if (problem !== '' && ! firstInvalid) firstInvalid = element;
             });
 
             if (firstInvalid) {
@@ -151,6 +188,15 @@ function initFormValidation() {
                 visible.focus();
             }
         });
+    });
+
+    // พอผู้ใช้เริ่มแก้ ข้อความเดิมต้องหายไปทันที
+    // ล้างทุกครั้งที่พิมพ์ ไม่ใช่ล้างเฉพาะตอนค่าถูก เพราะไม่งั้นข้อความของค่าเก่า
+    // จะค้างอยู่ทับค่าใหม่ที่เพิ่งพิมพ์ (เช่นแก้จาก 2999 เป็น abcd แล้วยังขึ้นว่า 2999)
+    // ส่วนค่าที่ยังผิดจะถูกตรวจใหม่ตอนกดพรีวิว
+    document.getElementById('fiscalYear')?.addEventListener('input', (event) => {
+        setFormAlert('ledgerFormError', '');
+        event.target.classList.remove('gujajob-is-invalid');
     });
 }
 

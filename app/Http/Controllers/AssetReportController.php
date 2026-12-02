@@ -18,6 +18,40 @@ class AssetReportController extends Controller
 {
     private const PER_PAGE = 10;
 
+    /**
+     * ปีงบประมาณที่เก่าที่สุดที่ยอมรับ
+     *
+     * ช่องปีงบประมาณเป็นช่องพิมพ์ จึงรับอะไรเข้ามาก็ได้ ต้องมีขอบล่างกันค่าขยะ
+     * ใช้ 2500 ไม่ใช่ขอบของ datalist (ย้อนได้ 10 ปี) เพราะข้อมูลครุภัณฑ์จริง
+     * เก่าไปถึงปีงบประมาณ 2559 ซึ่งเลยช่วงที่ datalist แสดง ถ้าตัดตาม datalist
+     * ผู้ใช้จะออกรายงานปีที่มีข้อมูลอยู่จริงไม่ได้
+     */
+    private const OLDEST_FISCAL_YEAR = 2500;
+
+    /**
+     * เงื่อนไขการออกรายงานไม่ผ่าน
+     *
+     * บังคับให้กลับไปหน้าเงื่อนไขเสมอ ไม่ใช่หน้าก่อนหน้าตามค่าปริยายของ
+     * ValidationException เพราะหน้าก่อนหน้าอาจเป็นหน้าพรีวิวที่ไม่มีฟอร์มให้แก้
+     * ผู้ใช้จะเห็นข้อความแต่ไม่มีที่ให้แก้ไข (เส้นทางเดียวกับรายงานแบบที่ 1)
+     */
+    private function reportConditionError(string $message): \Illuminate\Validation\ValidationException
+    {
+        return \Illuminate\Validation\ValidationException::withMessages(['report' => $message])
+            ->redirectTo(route('asset.reports.index'));
+    }
+
+    /**
+     * ช่วงปีงบประมาณที่ยอมรับ — ขอบบนเผื่อปีถัดไปไว้หนึ่งปี
+     * เพราะช่วงปลายปีงบประมาณผู้ใช้มักเตรียมรายงานของปีถัดไปล่วงหน้า
+     *
+     * @return array{0: int, 1: int}
+     */
+    private function fiscalYearBounds(): array
+    {
+        return [self::OLDEST_FISCAL_YEAR, \App\Services\FiscalYearService::current() + 1];
+    }
+
     public function __construct(
         private readonly OrganizationVisibilityService $orgVisibility,
         private readonly AssetDepreciationCalculator $depreciationCalculator,
@@ -37,6 +71,7 @@ class AssetReportController extends Controller
 
         $assetOptions = $this->assetOptions($visibleOrgIds);
         $orgOptions = $this->organizationOptions($visibleOrgIds);
+        [$oldestFiscalYear, $newestFiscalYear] = $this->fiscalYearBounds();
 
         return view('asset.ASS-009-print-asset-report.index', [
             'pageTitle'            => 'จัดพิมพ์รายงานครุภัณฑ์',
@@ -49,6 +84,9 @@ class AssetReportController extends Controller
             'defaultSubOrgId'      => $orgOptions['defaultSubId'],
             'availableFiscalYears' => \App\Services\FiscalYearService::availableYears(10),
             'currentFiscalYear'    => \App\Services\FiscalYearService::current(),
+            // ฝั่งหน้าเว็บเตือนช่วงปีด้วยเลขชุดเดียวกับที่เซิร์ฟเวอร์ตรวจ จะได้ไม่เพี้ยนกัน
+            'oldestFiscalYear'     => $oldestFiscalYear,
+            'newestFiscalYear'     => $newestFiscalYear,
             'userOrgId'            => $userOrgId,
         ]);
     }
@@ -679,7 +717,21 @@ class AssetReportController extends Controller
         $visibleOrgIds = $this->orgVisibility->visibleOrgIds((int) Auth::user()->org_id);
 
         if (($error = $this->validateOrganizationPair($orgId, $subOrgId, $visibleOrgIds)) !== null) {
-            throw \Illuminate\Validation\ValidationException::withMessages(['report' => $error]);
+            throw $this->reportConditionError($error);
+        }
+
+        // ปีที่ว่างหรือเป็นค่าขยะจะกลายเป็น 0 แล้ว dateRange() คืนปี -544/-543
+        // ซึ่งทำให้ TO_DATE ฝั่ง Oracle ล้มด้วย ORA-01841 (ปีต้องไม่เป็นศูนย์) เป็น 500
+        // จึงต้องตีกลับเป็นข้อความให้ผู้ใช้อ่านรู้เรื่องก่อนจะถึงคิวรี
+        [$oldestFiscalYear, $newestFiscalYear] = $this->fiscalYearBounds();
+
+        if ($fiscalYear < $oldestFiscalYear || $fiscalYear > $newestFiscalYear) {
+            $typed = trim((string) $request->input('fiscal_year', ''));
+
+            throw $this->reportConditionError($typed === ''
+                ? 'กรุณากรอกปีงบประมาณ'
+                : 'ปีงบประมาณ "' . \Illuminate\Support\Str::limit($typed, 20)
+                    . '" ใช้ไม่ได้ กรุณากรอกเป็นปี พ.ศ. ระหว่าง ' . $oldestFiscalYear . ' ถึง ' . $newestFiscalYear);
         }
 
         // Fiscal year 2568 = 1 Oct 2024 - 30 Sep 2025, as everywhere else in the system.
