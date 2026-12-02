@@ -27,15 +27,29 @@
     color: #9aa6b8;
 }
 
-/* ผู้ใช้พิมพ์ปีที่อยู่นอกช่วง ระบบเลื่อนมาปีปัจจุบันให้ จึงต้องบอกว่าทำไมเลขไม่ตรงที่พิมพ์
-   วางลอยใต้ช่องแบบ absolute เพื่อไม่ให้ไปดันความสูงของช่องปีจนเรียงไม่ตรงกับช่องอื่นในแถว */
-.fiscal-year-field .fiscal-year-notice {
-    position: absolute;
-    top: calc(100% + 4px);
-    left: 0;
-    right: 0;
-    font-size: 12px;
+/* แถบแจ้ง error ของปีงบประมาณ วางใต้ฟอร์มค้นหา ที่เดียวกับแถบแจ้งเตือนอื่นของหน้า
+   เดิมวางข้อความลอยใต้ช่องแบบ absolute พอข้อความขึ้นสองบรรทัดมันไปทับแถวถัดไป
+   รูปทรงเหมือนแถบ .readonly-notice ของ MAT-006 ทุกอย่าง ต่างแค่ใช้ชุดสีแดง */
+.fiscal-year-alert {
+    margin: 12px 0;
+    padding: 10px 14px;
+    border: 1px solid #fca5a5;
+    border-radius: 6px;
+    background: #fef2f2;
+    color: #b91c1c;
+    font-size: 14px;
     font-weight: 600;
-    line-height: 1.4;
-    color: #92400e;
+    line-height: 1.6;
+}
+
+/* ช่องที่กรอกผิดต้องเห็นได้จากตัวช่องเอง ไม่ใช่อ่านจากข้อความอย่างเดียว
+   input-state.css โหลดทีหลังและตั้งพื้นช่องที่แก้ไขได้เป็นสีขาว จึงต้องเจาะจงกว่าเพื่อให้ชนะ */
+.fiscal-year-field .fiscal-year-input.gujajob-is-invalid {
+    border-color: #ef4444;
+    background-color: #fff7f7;
+}
+
+.fiscal-year-field .fiscal-year-input.gujajob-is-invalid:focus {
+    border-color: #ef4444;
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.15);
 }

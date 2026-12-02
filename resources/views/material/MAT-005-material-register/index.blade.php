@@ -45,7 +45,7 @@
                         :value="$fiscalYear"
                         :years="$availableFiscalYears"
                         :currentYear="$currentFY"
-                        :notice="$fiscalYearNotice ?? null"
+                        :error="$fiscalYearError ?? null"
                     />
 
                     <div class="field-group">
@@ -95,6 +95,10 @@
                 @endif
             </form>
         </section>
+
+        @if (! empty($fiscalYearError))
+            <div class="fiscal-year-alert" role="alert">{{ $fiscalYearError }}</div>
+        @endif
 
         @if ($dateError)
             <div class="form-error-box">{{ $dateError }}</div>

@@ -72,7 +72,7 @@ class MaterialBalanceSettingController extends Controller
             'orgId'                => $orgId,
             'organizations'        => $organizations,
             'availableFiscalYears' => $availableFiscalYears,
-            'fiscalYearNotice'     => $listing['fiscalYearNotice'],
+            'fiscalYearError'      => $listing['fiscalYearError'],
             'bulkUpdateUrl'        => route('material.balance.bulk-update'),
         ]);
     }
@@ -130,12 +130,14 @@ class MaterialBalanceSettingController extends Controller
         $requestedFY = $request->integer('fiscal_year', $currentFY);
         $oldestFY    = $currentFY - (self::FISCAL_YEAR_CHOICES - 1);
         $fiscalYear  = $requestedFY;
-        $fiscalYearNotice = null;
+        // นอกช่วงที่กรอกได้ถือเป็น error ไม่ใช่แค่ข้อความบอกกล่าว
+        // แต่ยังต้องเลื่อนมาปีปัจจุบันให้ ไม่งั้นหน้าจะว่างเปล่าโดยไม่มีอะไรให้ดูเลย
+        $fiscalYearError = null;
 
         if ($fiscalYear < $oldestFY || $fiscalYear > $currentFY) {
             $fiscalYear = $currentFY;
             if ($request->filled('fiscal_year')) {
-                $fiscalYearNotice = "ปีงบประมาณ {$requestedFY} อยู่นอกช่วง {$oldestFY}–{$currentFY} ระบบจึงแสดงปี {$currentFY} ให้";
+                $fiscalYearError = "ปี {$requestedFY} อยู่นอกช่วง {$oldestFY}–{$currentFY} — แสดงปี {$currentFY} แทน";
             }
         }
 
@@ -194,7 +196,7 @@ class MaterialBalanceSettingController extends Controller
             'query'      => $query,
             'orgId'      => $orgId,
             'fiscalYear' => $fiscalYear,
-            'fiscalYearNotice' => $fiscalYearNotice,
+            'fiscalYearError' => $fiscalYearError,
             'searchBy'   => $searchBy,
             'keyword'    => $keyword,
             'sort'       => $sort,
