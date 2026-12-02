@@ -38,3 +38,10 @@ __pycache__/
 # คู่มือ/รายงานไฟล์ Word เก็บไว้นอก git (ไฟล์ละ 10-16 MB)
 /docs/manual/*.docx
 /docs/report/*.docx
+/docs/srs/*.docx
+/GUJAJOB-submission-*.zip
+/Source Code.zip
+/DB.zip
+
+# worktree ของ Claude Code เป็นสำเนาทั้งรีโป (287 ไฟล์ 8.4 MB) ไม่ต้องขึ้น git
+/.claude/worktrees/
