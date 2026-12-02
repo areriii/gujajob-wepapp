@@ -26,16 +26,7 @@
             </div>
         @endif
 
-        @if ((int) ($record->selling_approval_status ?? 0) === 2)
-            {{-- ใบนี้ถูกตีกลับ บันทึกแล้วจะกลับเข้าคิวพิจารณาใหม่ ต้องบอกผู้ใช้ก่อนกดบันทึก --}}
-            <div class="disposal-resubmit-note" role="status">
-                ใบแจ้งขอจำหน่ายนี้ <strong>ไม่ได้รับอนุมัติ</strong>
-                @if (! empty($record->reject_reason))
-                    — เหตุผล: {{ $record->reject_reason }}
-                @endif
-                <br>เมื่อแก้ไขแล้วกดบันทึก ระบบจะส่งใบนี้กลับเข้าคิวรอพิจารณาใหม่อีกครั้ง
-            </div>
-        @endif
+        {{-- เหตุผลที่ไม่อนุมัติดูได้ที่หน้ารายละเอียดใบขอจำหน่าย จึงไม่ซ้ำแถบแจ้งเตือนที่นี่อีก --}}
 
         <section class="detail-card disposal-create-card">
             <h3 class="create-title">แก้ไขรายละเอียดการแจ้งขอจำหน่ายครุภัณฑ์</h3>

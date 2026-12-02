@@ -147,6 +147,7 @@
     @vite(['resources/css/components/confirm-icon.css'])
     @vite(['resources/css/components/code-link.css'])
     @vite(['resources/css/components/fiscal-year-input.css'])
+    @vite(['resources/css/components/list-toolbar.css'])
     {{-- ต้องอยู่ท้ายสุด: กำหนดกติกาสีพื้นของช่องกรอก (ขาว = แก้ได้, เทา = แก้ไม่ได้) --}}
     @vite(['resources/css/components/input-state.css'])
 </head>

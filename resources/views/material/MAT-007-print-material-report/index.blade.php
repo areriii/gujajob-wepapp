@@ -41,7 +41,7 @@
 
             <div class="condition-grid material-report-grid">
                 <div class="field-group">
-                    <label for="mainDepartment">หน่วยงาน <span class="required">*</span></label>
+                    <label for="mainDepartment">หน่วยงาน</label>
 
                     {{-- ตั้งค่าเริ่มต้นเป็นหน่วยงานของผู้ใช้ที่ล็อกอิน และเลือกได้เฉพาะหน่วยงานตัวเองกับหน่วยงานลูก
                          เดิมเป็นช่องพิมพ์ค้นหา ถ้าไม่ได้กดเลือกจากรายการจะไม่มี id ติดไปด้วย --}}

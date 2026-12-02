@@ -10,7 +10,7 @@
     --active-blue: #2548bd;
     --active-blue-light: #4b7cff;
 
-    --page-bg: #dfe4ea;
+    --page-bg: #eef3f8;
     --primary: #173b8f;
     --primary-dark: #102d70;
     --card-border: #173b8f;
@@ -1237,17 +1237,4 @@ svg.svg-sprite {
     .toolbar {
         grid-template-columns: 1fr;
     }
-}
-/* แถบแจ้งว่าใบนี้ถูกตีกลับ และบันทึกแล้วจะส่งเข้าพิจารณาใหม่ */
-.disposal-resubmit-note {
-    margin: 0 0 14px;
-    padding: 11px 14px;
-    border: 1px solid #fcd34d;
-    border-left: 4px solid #f59e0b;
-    border-radius: 8px;
-    background: #fffbeb;
-    color: #92400e;
-    font-size: 14px;
-    font-weight: 600;
-    line-height: 1.7;
 }
