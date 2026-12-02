@@ -506,25 +506,88 @@ class SearchSuggestionsController extends Controller
     /**
      * หน่วยงานผู้รับจัดสรร (ASS-004)
      *
-     * ชื่อหน่วยงานซ้ำกันเยอะมากในฐานข้อมูลจริง เช่น "กลุ่มจัดตั้งและส่งเสริมสหกรณ์"
-     * มีอยู่ในแทบทุกจังหวัด เดิมรายการจึงขึ้นชื่อเดียวกันติดกันสิบกว่าบรรทัด เลือกไม่ถูก
-     * จึงต่อท้ายด้วยชื่อหน่วยงานแม่ และถ้ายังซ้ำกันอีก (ข้อมูลต้นทางมีแถวซ้ำจริง ๆ)
-     * ค่อยต่อท้ายด้วยรหัสหน่วยงานเพื่อให้แยกออกจากกันได้
+     * เงื่อนไขมาจากอาจารย์ แยกตาม zone_flg ของหน่วยงานที่ผู้ใช้สังกัด
      *
-     * กรองสิทธิ์ใน PHP ไม่ใช้ whereIn เพราะผู้ใช้ระดับกรมมองเห็นหน่วยงานเกิน 1000 รายการ
-     * ซึ่งเกินเพดาน IN ของ Oracle (ORA-01795)
+     * ส่วนกลาง (zone_flg = 'C') เห็นหน่วยงานระดับบนสุดของส่วนกลางทั้งหมด
+     *     คือลูกตรงของกรมส่งเสริมสหกรณ์ (org_org_id = 0) ได้ 99 หน่วยงาน
+     *     ที่ต้องตัด org_code = '00000000' ออกเพราะกรมฯ มีอยู่สองแถวในฐาน
+     *     คือ org_id 0 รหัส '0' กับ org_id 3643 รหัส '00000000'
+     *     แถวหลังเป็นลูกของแถวแรก ถ้าไม่ตัดจะมีกรมฯ โผล่มาในรายการของตัวเอง
+     *
+     * ภูมิภาค (zone_flg = 'R') เห็นหน่วยงานใต้สำนักงานสหกรณ์จังหวัดของตัวเอง
+     *     ผู้ใช้ระดับ "งาน" อยู่ลึกกว่าสำนักงานสหกรณ์จังหวัดหนึ่งชั้น จึงต้องไต่ผัง
+     *     ขึ้นไปหาสำนักงานสหกรณ์จังหวัดก่อนแล้วค่อยเอา org_id นั้นไปกรอง
+     *     ถ้าใช้ org_id ของผู้ใช้ตรง ๆ ผู้ใช้ระดับ "งาน" จะได้ 0 แถวและเลือกอะไรไม่ได้เลย
+     *
+     * เรียงตาม org_code ตามที่อาจารย์กำหนด และแสดงแค่ org_name
+     * ชุดภูมิภาคไม่มีชื่อซ้ำเลยทุกจังหวัดที่มีผู้ใช้ ส่วนชุดส่วนกลางยังซ้ำ 4 คู่จาก 99
+     * (สำนักงานเลขานุการกรม, กองคลัง, กองการเจ้าหน้าที่, กองแผนงาน) ซึ่งเป็นข้อมูล
+     * นำเข้าสองรุ่นที่รหัสต่างกัน รอให้อาจารย์ตัดสินว่าจะต่อท้ายด้วย org_code ไหม
      */
     private function searchAssignOrg(string $keyword, int $limit): JsonResponse
     {
-        $visibleOrgIds = $this->orgVisibility->visibleOrgIds((int) Auth::user()->org_id);
+        $userOrgId = (int) Auth::user()->org_id;
 
-        if (empty($visibleOrgIds)) {
-            return response()->json(['data' => []]);
+        $zoneFlg = strtoupper(trim((string) (DB::connection('oracle')
+            ->table('GLB_ORGANIZATION')
+            ->where('org_id', $userOrgId)
+            ->value('zone_flg') ?? '')));
+
+        $query = DB::connection('oracle')
+            ->table('GLB_ORGANIZATION')
+            ->where('org_flg', 1);
+
+        if ($zoneFlg === 'C') {
+            $query->where('zone_flg', 'C')
+                ->where('org_org_id', 0)
+                ->where('org_code', '<>', '00000000');
+        } else {
+            $provinceOrgId = $this->provincialOfficeOrgId($userOrgId);
+
+            // ไต่ผังขึ้นไปไม่เจอสำนักงานสหกรณ์จังหวัด แปลว่าข้อมูลหน่วยงานของผู้ใช้ผิดรูป
+            // ส่งรายการว่างดีกว่าเดาแล้วให้จัดสรรข้ามจังหวัดได้
+            if ($provinceOrgId === null) {
+                return response()->json(['data' => []]);
+            }
+
+            $query->where('zone_flg', 'R')
+                ->where('org_org_id', $provinceOrgId);
         }
 
-        return response()->json([
-            'data' => OrganizationLabelService::options($visibleOrgIds, $keyword, $limit),
-        ]);
+        if ($keyword !== '') {
+            $query->whereRaw("UPPER(org_name) LIKE UPPER(?) ESCAPE '\\'", ['%' . $this->escapeLike($keyword) . '%']);
+        }
+
+        $data = $query->orderBy('org_code')
+            ->orderBy('org_id')
+            ->limit($limit)
+            ->get(['org_id', 'org_name'])
+            ->map(fn ($o) => ['value' => (string) $o->org_id, 'label' => (string) $o->org_name]);
+
+        return response()->json(['data' => $data]);
+    }
+
+    /**
+     * สำนักงานสหกรณ์จังหวัดที่หน่วยงานนี้สังกัด
+     *
+     * ไต่ผังขึ้นไปหาบรรพบุรุษแถวแรกที่เป็นลูกตรงของกรมส่งเสริมสหกรณ์ (org_org_id = 0)
+     * ถ้าตัวผู้ใช้เองเป็นสำนักงานสหกรณ์จังหวัดอยู่แล้วจะได้ org_id ของตัวเองกลับมา
+     */
+    private function provincialOfficeOrgId(int $orgId): ?int
+    {
+        if ($orgId <= 0) {
+            return null;
+        }
+
+        $row = DB::connection('oracle')->selectOne(
+            'SELECT org_id FROM GLB_ORGANIZATION
+              WHERE NVL(org_org_id, -1) = 0
+              START WITH org_id = ?
+            CONNECT BY PRIOR org_org_id = org_id',
+            [$orgId]
+        );
+
+        return $row === null ? null : (int) $row->org_id;
     }
 
     // ──────────────────────────────────────────────────────────
